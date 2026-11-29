@@ -44,7 +44,7 @@ if(objetivo instanceof Float64Array){return '["[f64a]",['+objetivo.toString()+"]
 if(objetivo instanceof Array){return '["[ga]",['+objetivo.map(t=>ExpsCadena(t))+"]]"}
 if(objetivo instanceof Map){return '["[Mp]",['+Array.from(objetivo).map(t=>ExpsCadena(t))+"]]"}
 if(objetivo instanceof Set){return '["[St]",['+Array.from(objetivo).map(t=>ExpsCadena(t))+"]]"}
-if(objetivo instanceof Date){return '["[dt]",'+'"'+objetivo.toISOString()+'"'}
+if(objetivo instanceof Date){return '["[dt]",'+'"'+objetivo.toISOString()+'"]'}
 if(objetivo instanceof Object){ff.add(objetivo);let cad="{";for(const ENT in objetivo){cad+=","+JSON.stringify(ENT)+":"+ExpsCadena(objetivo[ENT],ff)}return cad.replace(',','')+"}"}
 }else{
 if(typeof(objetivo)=="bigint"){return '["[bi]","'+objetivo.toString(16)+'"]'}
@@ -53,7 +53,7 @@ if(typeof(objetivo)=="number"){if(isFinite(objetivo)){return objetivo.toString()
 if(typeof(objetivo)=="boolean"){return (objetivo?'true':'false')}else{return JSON.stringify((objetivo?objetivo?.toString?.():'[Udf]'))}}}}else{return '"DETENCION"'}ff=null;}catch(fail){console.error(fail);return gj;}}
 
 function reconstruccion(arg,func){//v1.0.4
-if(arg[0]=="[sarb]"){let a=Uint8Array.fromHex(arg[1]).buffer,b=new Uint8Array(new SharedArrayBuffer(a.byteLenght));b.set(a);return b.buffer}
+if(arg[0]=="[sarb]"){let a=Uint8Array.fromHex(arg[1]),b=new Uint8Array(new SharedArrayBuffer(a.byteLength));b.set(a);return b.buffer}
 if(arg[0]=="[it]"){return Iterator.from(arg[1].map(k=>ExpsParseCadena(k,true,func)))}
 if(arg[0]=="[bi64a]"){return new BigInt64Array(Uint8Array.fromBase64(arg[1]).buffer)}
 if(arg[0]=="[bui64a]"){return new BigUint64Array(Uint8Array.fromBase64(arg[1]).buffer)}
@@ -172,13 +172,13 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me64',color1:'#983975',blockType:com0,text:'new[a].[c]()',hideFromPalette:(fun||!pun)||blo,arguments:{a:{type:txt,defaultValue:''},c:{type:txt,defaultValue:'tr'}}},
 {opcode:'me65',color1:'#983975',blockType:com0,text:'new[a].[c]([b])',hideFromPalette:(fun||!pun)||blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''},c:{type:txt,defaultValue:'tr'}}},
 {opcode:'me66',color1:'#983975',blockType:com0,text:'new[a].[c](...[b])',hideFromPalette:(fun||!pun)||blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''},c:{type:txt,defaultValue:'tr'}}},
-{opcode:'me107',color1:'#983975',blockType:bol,text:'[a]?.()',hideFromPalette:(fun||pun)||!blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
+{opcode:'me107',color1:'#983975',blockType:bol,text:'[a]?.()',hideFromPalette:(fun||pun)||!blo,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me105',color1:'#983975',blockType:bol,text:'[a]?.([b])',hideFromPalette:(fun||pun)||!blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me106',color1:'#983975',blockType:bol,text:'[a]?.(...[b])',hideFromPalette:(fun||pun)||!blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me108',color1:'#983975',blockType:bol,text:'[a].[b]?.()',hideFromPalette:(fun||!pun)||!blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'}}},
 {opcode:'me109',color1:'#983975',blockType:bol,text:'[a].[b]?.([c])',hideFromPalette:(fun||!pun)||!blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:''}}},
 {opcode:'me110',color1:'#983975',blockType:bol,text:'[a].[b]?.(...[c])',hideFromPalette:(fun||!pun)||!blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:''}}},
-{opcode:'me111',color1:'#983975',blockType:com0,text:'[a]?.()',hideFromPalette:(fun||pun)||blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
+{opcode:'me111',color1:'#983975',blockType:com0,text:'[a]?.()',hideFromPalette:(fun||pun)||blo,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me112',color1:'#983975',blockType:com0,text:'[a]?.([b])',hideFromPalette:(fun||pun)||blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me113',color1:'#983975',blockType:com0,text:'[a]?.(...[b])',hideFromPalette:(fun||pun)||blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me114',color1:'#983975',blockType:com0,text:'[a].[b]?.()',hideFromPalette:(fun||!pun)||blo,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
@@ -194,15 +194,15 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me70',color1:'#983975',blockType:com0,text:'Apply[a][b][c]',hideFromPalette:fun||blo,arguments:{a:{type:txt,defaultValue:'funcion'},b:{type:txt,defaultValue:'this'},c:{type:txt,defaultValue:'Array'}}},
 {opcode:'me73',color1:'#983975',blockType:rep,text:'[a].bind(...[b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me117',color1:'#983975',blockType:rep,text:'[a].call([b],...[c])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''},c:{type:txt,defaultValue:''}}},
-{opcode:'me36',blockType:rep,text:'Function(...[a],[b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'Args'},b:{type:txt,defaultValue:'Estructura'}}},
-{opcode:'me40',blockType:rep,text:'AsyncFunction(...[a],[b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'Args'},b:{type:txt,defaultValue:'Estructura'}}},
-{opcode:'me42',blockType:rep,text:'GeneratorFunction(...[a],[b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'Args'},b:{type:txt,defaultValue:'Estructura'}}},
-{opcode:'me43',blockType:rep,text:'AsyncGeneratorFunction(...[a],[b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'Args'},b:{type:txt,defaultValue:'Estructura'}}},
-{opcode:'me142',blockType:bol,text:'([a])=>[b]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'a,b'},b:{type:txt,defaultValue:'a*b'}}},
-{opcode:'me143',blockType:bol,text:'async ([a])=>[b]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'a,b'},b:{type:txt,defaultValue:'a*b'}}},
-{opcode:'me125',blockType:rep,text:'class[a]extends[e]constructor[b][c]metodos[d]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'prueba'},b:{type:txt,defaultValue:'A'},c:{type:txt,defaultValue:'super(A)'},d:{type:txt,defaultValue:'metodo(){return this}'},e:{type:txt,defaultValue:''}}},
-{opcode:'me123',blockType:rep,text:'class[a]constructor[b][c]metodos[d]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'prueba'},b:{type:txt,defaultValue:'A'},c:{type:txt,defaultValue:'this.a=1'},d:{type:txt,defaultValue:'metodo(){return this.a}'}}},
-{opcode:'me124',blockType:rep,text:'class[a]metodos[d]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'prueba'},d:{type:txt,defaultValue:'metodo(){return this.a}'}}},
+{opcode:'me36',color1:'#809905',blockType:rep,text:'Function(...[a],[b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'Args'},b:{type:txt,defaultValue:'Estructura'}}},
+{opcode:'me40',color1:'#809905',blockType:rep,text:'AsyncFunction(...[a],[b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'Args'},b:{type:txt,defaultValue:'Estructura'}}},
+{opcode:'me42',color1:'#809905',blockType:rep,text:'GeneratorFunction(...[a],[b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'Args'},b:{type:txt,defaultValue:'Estructura'}}},
+{opcode:'me43',color1:'#809905',blockType:rep,text:'AsyncGeneratorFunction(...[a],[b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'Args'},b:{type:txt,defaultValue:'Estructura'}}},
+{opcode:'me142',color1:'#809905',blockType:bol,text:'([a])=>[b]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'a,b'},b:{type:txt,defaultValue:'a*b'}}},
+{opcode:'me143',color1:'#809905',blockType:bol,text:'async ([a])=>[b]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'a,b'},b:{type:txt,defaultValue:'a*b'}}},
+{opcode:'me125',color1:'#809905',blockType:rep,text:'class[a]extends[e]constructor[b][c]metodos[d]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'prueba'},b:{type:txt,defaultValue:'A'},c:{type:txt,defaultValue:'super(A)'},d:{type:txt,defaultValue:'metodo(){return this}'},e:{type:txt,defaultValue:''}}},
+{opcode:'me123',color1:'#809905',blockType:rep,text:'class[a]constructor[b][c]metodos[d]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'prueba'},b:{type:txt,defaultValue:'A'},c:{type:txt,defaultValue:'this.a=1'},d:{type:txt,defaultValue:'metodo(){return this.a}'}}},
+{opcode:'me124',color1:'#809905',blockType:rep,text:'class[a]metodos[d]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'prueba'},d:{type:txt,defaultValue:'metodo(){return this.a}'}}},
 {opcode:'me44',blockType:rep,text:'[a].next([b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me45',blockType:rep,text:'[a].return([b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'0'}}},
 {opcode:'me46',blockType:rep,text:'[a].throw([b])',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'Error'}}},
@@ -218,28 +218,28 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me3',blockType:rep,text:'keys[a]',disableMonitor:1,hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me4',blockType:rep,text:'Object.defineProperties[a][b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'requiere Object como {K:{value:,writable:,...}'}}},
 {opcode:'me5',blockType:rep,text:'Descriptor[a]prop[b].[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,menu:'pr'}}},
-{opcode:'me6',blockType:bol,text:'[a].[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'}}},
-{opcode:'me16',blockType:bol,text:'[a]?.[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'}}},
-{opcode:'me93',blockType:bol,text:'[a].[b].[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'}}},
-{opcode:'me94',blockType:bol,text:'[a]?.[b]?.[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'}}},
-{opcode:'me95',blockType:bol,text:'[a].[b].[c].[d]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'},d:{type:txt,defaultValue:'kr'}}},
-{opcode:'me96',blockType:bol,text:'[a]?.[b]?.[c]?.[d]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'},d:{type:txt,defaultValue:'kr'}}},
-{opcode:'me7_2',blockType:com0,text:'[a].[b]=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me76',blockType:com0,text:'[a].[b]+=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me77',blockType:com0,text:'[a].[b]-=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me78',blockType:com0,text:'[a].[b]/=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me79',blockType:com0,text:'[a].[b]*=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me80',blockType:com0,text:'[a].[b]**=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me81',blockType:com0,text:'[a].[b]%=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me82',blockType:com0,text:'[a].[b]<<=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me83',blockType:com0,text:'[a].[b]>>=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me84',blockType:com0,text:'[a].[b]>>>=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me85',blockType:com0,text:'[a].[b]&=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me86',blockType:com0,text:'[a].[b]|=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me87',blockType:com0,text:'[a].[b]^=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me88',blockType:com0,text:'[a].[b]||=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me89',blockType:com0,text:'[a].[b]&&=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me90',blockType:com0,text:'[a].[b]??=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me6',color1:'#6060d5',blockType:bol,text:'[a].[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'}}},
+{opcode:'me16',color1:'#6060d5',blockType:bol,text:'[a]?.[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'}}},
+{opcode:'me93',color1:'#6060d5',blockType:bol,text:'[a].[b].[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'}}},
+{opcode:'me94',color1:'#6060d5',blockType:bol,text:'[a]?.[b]?.[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'}}},
+{opcode:'me95',color1:'#6060d5',blockType:bol,text:'[a].[b].[c].[d]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'},d:{type:txt,defaultValue:'kr'}}},
+{opcode:'me96',color1:'#6060d5',blockType:bol,text:'[a]?.[b]?.[c]?.[d]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'},d:{type:txt,defaultValue:'kr'}}},
+{opcode:'me7_2',blockType:com0,color1:'#6060d5',text:'[a].[b]=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me76',blockType:com0,color1:'#6060d5',text:'[a].[b]+=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me77',blockType:com0,color1:'#6060d5',text:'[a].[b]-=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me78',blockType:com0,color1:'#6060d5',text:'[a].[b]/=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me79',blockType:com0,color1:'#6060d5',text:'[a].[b]*=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me80',blockType:com0,color1:'#6060d5',text:'[a].[b]**=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me81',blockType:com0,color1:'#6060d5',text:'[a].[b]%=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me82',blockType:com0,color1:'#6060d5',text:'[a].[b]<<=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me83',blockType:com0,color1:'#6060d5',text:'[a].[b]>>=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me84',blockType:com0,color1:'#6060d5',text:'[a].[b]>>>=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me85',blockType:com0,color1:'#6060d5',text:'[a].[b]&=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me86',blockType:com0,color1:'#6060d5',text:'[a].[b]|=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me87',blockType:com0,color1:'#6060d5',text:'[a].[b]^=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me88',blockType:com0,color1:'#6060d5',text:'[a].[b]||=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me89',blockType:com0,color1:'#6060d5',text:'[a].[b]&&=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me90',blockType:com0,color1:'#6060d5',text:'[a].[b]??=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
 {opcode:'me8',blockType:bol,text:'[a]in[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:'tr'},b:{type:txt,defaultValue:''}}},
 {opcode:'me14',blockType:bol,text:'Object.is[a][b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me32',blockType:rep,text:'getPrototypeOf[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
@@ -254,12 +254,12 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me17',blockType:rep,text:'values[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me18',blockType:rep,text:'entries[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me19',blockType:rep,text:'assign[a][b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
-{opcode:'me21',blockType:rep,text:'frezze[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
-{opcode:'me21_2',blockType:com0,text:'frezze[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
+{opcode:'me21',blockType:rep,text:'freeze[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
+{opcode:'me21_2',blockType:com0,text:'freeze[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me22',blockType:bol,text:'isFrozen[a]?',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me30',blockType:rep,text:'seal[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me122',blockType:com0,text:'seal[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
-{opcode:'me31',blockType:bol,text:'isSealed[a]?',hideFromPalette:dap,hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
+{opcode:'me31',blockType:bol,text:'isSealed[a]?',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me23',blockType:rep,text:'create[a][b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me99',blockType:rep,text:'construct([a],[b],[c])',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''},c:{type:txt,defaultValue:''}}},
 {opcode:'me24',blockType:com0,text:'toStringTag[a]=[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'PersObj'}}},
@@ -277,8 +277,8 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me38',blockType:bol,text:'[a]',hideFromPalette:obs,disableMonitor:1,arguments:{a:{type:txt,menu:'vals'}}},
 {opcode:'me12',blockType:rep,text:'interno[a]',hideFromPalette:obs,disableMonitor:1,arguments:{a:{type:txt,menu:'in'}}},
 {opcode:'me20',blockType:rep,text:'Objeto Global',hideFromPalette:obs,disableMonitor:1},
-{opcode:'me25',blockType:rep,text:'Objeto extensionStorage',hideFromPalette:obs,disableMonitor:1},
-{opcode:'me26',blockType:com0,text:'Vaciar Objeto extensionStorage',hideFromPalette:obs},
+{opcode:'me25',blockType:rep,text:'{extensionStorage}',hideFromPalette:obs,disableMonitor:1},
+{opcode:'me26',blockType:com0,text:'Vaciar {extensionStorage}',hideFromPalette:obs},
 {opcode:'me92',blockType:bol,text:'[a]?[b]:[c]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'1'},c:{type:txt,defaultValue:'0'}}},
 {opcode:'me39',blockType:rep,text:'typeof[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me54',blockType:bol,text:'[a]instanceof[b]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
@@ -288,19 +288,19 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me71',blockType:rep,text:'Referencia variable[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:'mi variable'}}},
 {opcode:'me72',blockType:rep,text:'Referencia lista[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:'lista-1'}}},
 {opcode:'me103',blockType:rep,text:'await[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
-{opcode:'me101',blockType:Scratch.BlockType.HAT,text:'Si[a]',hideFromPalette:obs,isEdgeActivated:true,arguments:{a:{type:txt,defaultValue:''}}},
+{opcode:'me101',blockType:Scratch.BlockType.HAT,extensions:["colours_control"],text:'Si[a]',hideFromPalette:obs,isEdgeActivated:true,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me104',blockType:bol,text:'void[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me118',blockType:com0,text:'throw[a]',isTerminal:1,hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me126',blockType:rep,text:'atob[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me127',blockType:rep,text:'btoa[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
-{opcode:'me160',blockType:Scratch.BlockType.LOOP,text:['Iniciar en nuevo hilo'],isTerminal:0,branchCount:1,hideFromPalette:obs},
-{opcode:'me132',blockType:Scratch.BlockType.LOOP,text:['do{','}while[a]'],isTerminal:0,branchCount:1,hideFromPalette:obs,arguments:{a:{type:txt}}},
-{opcode:'me133',blockType:Scratch.BlockType.LOOP,text:['for(var[a]of[b]){','}'],isTerminal:0,branchCount:1,hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:'variable'},b:{type:txt}}},
-{opcode:'me166',blockType:Scratch.BlockType.LOOP,text:['for(var[a]in[b]){','}'],isTerminal:0,branchCount:1,hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:'variable'},b:{type:txt}}},
+{opcode:'me160',extensions:["colours_control"],blockType:Scratch.BlockType.LOOP,text:['Iniciar en nuevo hilo'],isTerminal:0,branchCount:1,hideFromPalette:obs},
+{opcode:'me132',extensions:["colours_control"],blockType:Scratch.BlockType.LOOP,text:['do{','}while[a]'],isTerminal:0,branchCount:1,hideFromPalette:obs,arguments:{a:{type:txt}}},
+{opcode:'me133',extensions:["colours_control"],blockType:Scratch.BlockType.LOOP,text:['for(var[a]of[b]){','}'],isTerminal:0,branchCount:1,hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:'variable'},b:{type:txt}}},
+{opcode:'me166',extensions:["colours_control"],blockType:Scratch.BlockType.LOOP,text:['for(var[a]in[b]){','}'],isTerminal:0,branchCount:1,hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:'variable'},b:{type:txt}}},
 {opcode:'me134',blockType:com0,text:'Notification[a][b]click[c]close[d]error[e]var[f]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:'titulo'},b:{type:txt,defaultValue:'{opciones}'},c:{type:txt,defaultValue:'ƒ'},d:{type:txt,defaultValue:'ƒ'},e:{type:txt,defaultValue:'ƒ'},f:{type:txt,defaultValue:'variable'}}},
-{opcode:'me147',blockType:com0,text:'break;',hideFromPalette:obs,isTerminal:1},
-{opcode:'me148',blockType:com0,text:'continue;',hideFromPalette:obs,isTerminal:1},
-{opcode:'me149',blockType:com0,text:'yield;',hideFromPalette:obs},
+{opcode:'me147',blockType:com0,color1:'#c0a900',text:'break;',hideFromPalette:obs,isTerminal:1},
+{opcode:'me148',blockType:com0,color1:'#c0a900',text:'continue;',hideFromPalette:obs,isTerminal:1},
+{opcode:'me149',blockType:com0,color1:'#c0a900',text:'yield;',hideFromPalette:obs},
 {opcode:'me167',blockType:com0,color1:'#c0a900',text:'try{',hideFromPalette:obs},
 {opcode:'me168',blockType:com0,color1:'#c0a900',text:'}catch(a){thread.error=a;',hideFromPalette:obs},
 {opcode:'me169',blockType:com0,color1:'#c0a900',text:'}finally{',hideFromPalette:obs},
@@ -324,7 +324,7 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me159',blockType:com0,color1:'#c0390f',text:'inyectar lista',hideFromPalette:adv},
 {opcode:'me153',blockType:com0,color1:'#c0390f',text:'/ n',hideFromPalette:adv},
 {opcode:'me150',blockType:com0,color1:'#c0390f',text:'debugger;',hideFromPalette:adv},
-{opcode:'me154',blockType:com0,color1:'#c0390f',text:'extraer codigo asta este punto en window.fuenteTw',hideFromPalette:adv},
+{opcode:'me154',blockType:com0,color1:'#c0390f',text:'extraer codigo hasta este punto en window.fuenteTw',hideFromPalette:adv},
 {opcode:'me155',blockType:com0,color1:'#c0390f',text:'romper capa de compatibilidad(Alpha)',hideFromPalette:adv},
 
 
@@ -421,7 +421,7 @@ me116(ar){return ar.a[ar.b]?.(...ar.c)}
 me117(ar){return ar.a.call(ar.b,...ar.c)}
 me118(ar){throw ar.a}
 me119(ar){return ar.a}
-me120(ar){return a.isPrototypeOf(ar.b)}
+me120(ar){return ar.a.isPrototypeOf(ar.b)}
 me121(ar){return isNaN(ar.a)}
 me122(ar){Object.seal(ar.a)}
 me123(ar){return (Function('return class '+ar.a+'{constructor('+ar.b+'){'+ar.c+'}'+ar.d+'}'))()}
@@ -435,8 +435,8 @@ me130(ar,util){try{ar.a(...ar.b)}catch(e){util.target.lookupVariableByNameAndTyp
 me131(ar,util){try{ar.a[ar.e](...ar.b)}catch(e){util.target.lookupVariableByNameAndType(ar.c+'','').value=e;util.startBranch(1,false)}}
 me132(ar,util){if(ar.a){util.startBranch(1,true);util.thread[util.thread.peekStack()]=1;}else{if(!util.thread[util.thread.peekStack()]){util.startBranch(1,false)}else{delete util.thread[util.thread.peekStack()]}}}
 me133(ar,util){let Ident=util.thread.peekStack();
-if(!util.thread[Ident]){util.thread[Ident]=[ar.b[Symbol['iterator']](),false]}
-if(util.thread[Ident][1]==false){let vals=util.thread[Ident][0].next();(vals.done?0:util.target.lookupVariableByNameAndType(ar.a+'','').value=vals.value);util.thread[Ident][1]=vals.done;(vals.done?0:util.startBranch(1,true));}else
+if(!util.thread[Ident]){util.thread[Ident]=[ar.b[Symbol['iterator']]?.(),false];if(!util.thread[Ident][0]){delete util.thread[Ident];}}
+if(util.thread[Ident][1]==false){let vals=util.thread[Ident][0].next();(vals.done?0:util.target.lookupVariableByNameAndType(ar.a+'','').value=vals.value);util.thread[Ident][1]=vals.done;(vals.done?(delete util.thread[Ident]):util.startBranch(1,true));}else
 {delete util.thread[Ident];}}
 me134(ar,util){let j=util.target.lookupVariableByNameAndType(ar.f+'',''),k=new Notification(ar.a,ar.b);
 k.addEventListener("click",(event)=>{if(typeof(ar.c)=='function'){j.value=ar.c()}else{j.value=ar.c}});
@@ -467,7 +467,7 @@ me163(ar){return {[ar.a]:ar.b,[ar.c]:ar.d,[ar.e]:ar.f}}
 me164(ar){return {[ar.a]:ar.b,[ar.c]:ar.d,[ar.e]:ar.f,[ar.g]:ar.h}}
 me165(ar){return performance.now()}
 me166(ar,util){let Ident=util.thread.peekStack();
-if(!util.thread[Ident]){util.thread[Ident]=[Object.keys(ar.b),0]}
+if(!util.thread[Ident]){try{Object.keys(ar.b)}catch{delete util.thread[Ident];return 0;}util.thread[Ident]=[Object.keys(ar.b),0]}
 if(util.thread[Ident][1]<util.thread[Ident][0].length){util.target.lookupVariableByNameAndType(ar.a+'','').value=util.thread[Ident][0][util.thread[Ident][1]++];util.startBranch(1,true);}else
 {delete util.thread[Ident];}}
 me167(){}me168(){}me169(){}me170(){}
