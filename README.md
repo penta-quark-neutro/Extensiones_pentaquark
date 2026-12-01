@@ -36,6 +36,10 @@ es una potente extensión para usar los TypedVector, SharedArrayBuffer, ArrayBuf
 ademas de otro calculo aritmético basico y calculo basico de matrices 2x2, 3x3 y 4x4.
 ideal para trabajar con 'vector directo' si la eficiencia de datos te preocupa.
 también es útil con 'RSA' y WebGpu.
+ademas de tener nuevos "TypedArray" especiales, que son los siguientes:
+'Uint48Array','Uint40Array','Uint24Array','Uint4Array','Uint2Array','Uint1Array',
+'Int40Array','Int48Array','Int24Array','Int4Array','Int2Array',
+'BigUint56Array','BigInt56Array','BigUint128Array','BigUint256Array','BigUint512Array','BigUint1028Array','BigUint2048Array'.
 ## vector directo
 es una de las potentes, permite usar Arrays y TypedArray (pero menos flexible que 'Typedvector')
 con la mayoría de métodos de Array, muchos métodos para ahorrar espacio de bloques y eficiencia.
