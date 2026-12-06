@@ -58,6 +58,8 @@ class minmatespentaquark{getInfo(){return{id:'minmatespentaquark',name:'Pequeña
 {opcode:'hypot',blockType:reportero,text:'hypot[k]',hideFromPalette:ops,arguments:{k:{type:txt,defaultValue:'lista, [...]'}}},
 {opcode:'sumPrecise',blockType:reportero,text:'sumPrecise[k]',hideFromPalette:ops,arguments:{k:{type:txt,defaultValue:'lista, [...]'}}},
 {opcode:'spl',blockType:reportero,text:'[k].split[h]',hideFromPalette:ops,arguments:{k:{type:txt,defaultValue:'345,356,468'},h:{type:txt,defaultValue:','}}},
+{opcode:'expm1',blockType:reportero,text:'expm1[k]',hideFromPalette:ops,arguments:{k:{type:numero,defaultValue:'1'}}},
+{opcode:'log1p',blockType:reportero,text:'log1p[k]',hideFromPalette:ops,arguments:{k:{type:numero,defaultValue:'1'}}},
 {blockType:"label",text:"constantes",},//----------------------------------------------------------------------------------------------------------------------------------
  {func:'herram3',blockType:vgbb,hideFromPalette:!cons,text:'mostrar constantes',},{func:'herram4',blockType:vgbb,hideFromPalette:cons,text:'ocultar constantes',},
 {opcode:'c',blockType:reportero,text:'c',hideFromPalette:cons,disableMonitor:1},{opcode:'π',blockType:reportero,text:'π',hideFromPalette:cons,disableMonitor:1},
@@ -131,6 +133,8 @@ hypot(ar,util){if(Array.isArray(ar.k)){return Math.hypot(...ar.k)}else{return Ma
 sumPrecise(ar,util){if(Array.isArray(ar.k)){return Math.sumPrecise(ar.k.map(k=>+k))}else{return Math.sumPrecise(util.target.lookupVariableByNameAndType(ar.k+'','list').value.map(k=>+k))}}
 cbrt(ar){return Math.cbrt(ar.k)}
 spl(ar){return ar.k.split(ar.h)}
+expm1(ar){return Math.expm1(ar.k)}
+log1p(ar){return Math.log1p(ar.k)}
 //constantes----------------------------------------------------------------------------------------------------------
 c(){return 299792458;}
 π(){return 3.14159265358979323846264338327950288419716939937510582097494459230781640628620;}//pi
