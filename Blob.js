@@ -12,7 +12,7 @@ class Blobs{getInfo(){return {id:'Blob',name:'Blob',color1:'#600680',color2:'#4f
 {opcode:'bl8',blockType:bol,text:'¿[a]esBlob?',arguments:{a:{type:str,defaultValue:''}}},
 
 ],menus:{
-mets:{acceptReporters:0,items:['arrayBuffer','bytes','stream','text']}}
+mets:{acceptReporters:0,items:['arrayBuffer','bytes','stream','text','textStream']}}
 };}
 bl0(ar){return new Blob(ar.a)}
 bl1(ar){return new Blob(ar.a,ar.b)}

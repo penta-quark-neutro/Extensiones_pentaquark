@@ -84,6 +84,7 @@ case"exps_me154":return{kind:"exps.me154",id:block.id};case"exps_me155":return{k
 case"exps_me158":return{kind:"exps.me158",id:block.id};case"exps_me159":return{kind:"exps.me159",id:block.id};
 case"exps_me167":return{kind:"exps.me167",id:block.id};case"exps_me168":return{kind:"exps.me168",id:block.id};
 case"exps_me169":return{kind:"exps.me169",id:block.id};case"exps_me170":return{kind:"exps.me170",id:block.id};
+case"exps_me171":return{kind:"exps.me171",id:block.id};case"exps_me172":return{kind:"exps.me172",id:block.id};
 default:return _ogIRdescendStack.call(this, block);}};
 const _ogJSdescendStack = JSGenerator.prototype.descendStackedBlock;
 JSGenerator.prototype.descendStackedBlock=function(node){switch(node.kind){
@@ -111,8 +112,10 @@ case"exps.me167":{this.source+="try{\n";break;}
 case"exps.me168":{this.source+="}catch(a){thread.error=a;\n";break;}
 case"exps.me169":{this.source+="}finally{\n";break;}
 case"exps.me170":{this.source+="}\n";break;}
+case"exps.me171":{this.source=this.source.split('yield;').slice(0,-1).join('yield;')+'}';break;}
+case"exps.me172":{break;}
 default:return _ogJSdescendStack.call(this, node);}};}
-//---------------------------------fin de codigo de prueba
+//---------------------------------fin de bloques de inyeccion y prueba
 
 /*esto es experimental y aun no funciona
 Object.defineProperties(ScratchBlocks.Blocks,{exps_me0:function a(){
@@ -123,15 +126,12 @@ Object.defineProperties(ScratchBlocks.Blocks,{exps_me0:function a(){
                 colour: '#984905',
                 output: 'String',
                 outputShape: 2,
-                args0: [
-                  {type: 'input_value',name: 'a'},{type: 'input_value',name: 'b'}
-                ],
+                args0:[{type: 'input_value',name: 'a'},{type: 'input_value',name: 'b'}],
                 message0: '[%1%2]',
                 tooltip:'prueba'
-		})}
-		})
+		})}})
 */
-//-------------------------------------------------------------cambia el reporte de datos de los reporteros
+//-------------------------------------------------------------cambia el reporte de datos de los reporteros y boleanos
 if(false){function sfSTR(val){return val?.toString?.()}
 function teset(target,blockId,value){if(target===this.getEditingTarget()){this.emit('VISUAL_REPORT',{id:blockId,value:sfSTR(value)});}}
 Scratch.vm.runtime.visualReport= (a,b,c)=>{Reflect.apply(teset,Scratch.vm.runtime,[a,b,c])}}
@@ -210,7 +210,7 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me75',blockType:rep,text:'JS a scriptURL[a]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:'self.addEventListener("message", function(e){const resultado=1+1;self.postMessage(resultado);});'}}},
 {opcode:'me91',blockType:com0,text:'revokeObjectURL[a]',hideFromPalette:fun,arguments:{a:{type:txt,defaultValue:''}}},
 {blockType:"label",text:"datos y propiedades",hideFromPalette:dap},//----------------------------------------------------------------------------------------------------------------------
-{opcode:'me00',blockType:rep,text:'array[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:'tr'}},tooltip:'test'},
+{opcode:'me00',blockType:rep,text:'array[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:'tr'}}},
 {opcode:'me0',blockType:rep,text:'array[a],[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:'tr'},b:{type:txt,defaultValue:'45'}}},
 {opcode:'me01',blockType:rep,text:'array[a],[b],[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:'tr'},b:{type:txt,defaultValue:'45'},c:{type:txt,defaultValue:'jk'}}},
 {opcode:'me10',blockType:rep,text:'array[a],[b],[c],[d]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:'1'},b:{type:txt,defaultValue:'2'},c:{type:txt,defaultValue:'3'},d:{type:txt,defaultValue:'4'}}},
@@ -218,28 +218,28 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me3',blockType:rep,text:'keys[a]',disableMonitor:1,hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me4',blockType:rep,text:'Object.defineProperties[a][b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'requiere Object como {K:{value:,writable:,...}'}}},
 {opcode:'me5',blockType:rep,text:'Descriptor[a]prop[b].[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,menu:'pr'}}},
-{opcode:'me6',color1:'#6060d5',blockType:bol,text:'[a].[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'}}},
-{opcode:'me16',color1:'#6060d5',blockType:bol,text:'[a]?.[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'}}},
-{opcode:'me93',color1:'#6060d5',blockType:bol,text:'[a].[b].[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'}}},
-{opcode:'me94',color1:'#6060d5',blockType:bol,text:'[a]?.[b]?.[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'}}},
-{opcode:'me95',color1:'#6060d5',blockType:bol,text:'[a].[b].[c].[d]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'},d:{type:txt,defaultValue:'kr'}}},
-{opcode:'me96',color1:'#6060d5',blockType:bol,text:'[a]?.[b]?.[c]?.[d]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'},d:{type:txt,defaultValue:'kr'}}},
-{opcode:'me7_2',blockType:com0,color1:'#6060d5',text:'[a].[b]=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me76',blockType:com0,color1:'#6060d5',text:'[a].[b]+=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me77',blockType:com0,color1:'#6060d5',text:'[a].[b]-=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me78',blockType:com0,color1:'#6060d5',text:'[a].[b]/=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me79',blockType:com0,color1:'#6060d5',text:'[a].[b]*=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me80',blockType:com0,color1:'#6060d5',text:'[a].[b]**=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me81',blockType:com0,color1:'#6060d5',text:'[a].[b]%=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me82',blockType:com0,color1:'#6060d5',text:'[a].[b]<<=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me83',blockType:com0,color1:'#6060d5',text:'[a].[b]>>=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me84',blockType:com0,color1:'#6060d5',text:'[a].[b]>>>=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me85',blockType:com0,color1:'#6060d5',text:'[a].[b]&=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me86',blockType:com0,color1:'#6060d5',text:'[a].[b]|=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me87',blockType:com0,color1:'#6060d5',text:'[a].[b]^=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me88',blockType:com0,color1:'#6060d5',text:'[a].[b]||=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me89',blockType:com0,color1:'#6060d5',text:'[a].[b]&&=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
-{opcode:'me90',blockType:com0,color1:'#6060d5',text:'[a].[b]??=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me6',color1:'#7060d5',blockType:bol,text:'[a].[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'}}},
+{opcode:'me16',color1:'#7060d5',blockType:bol,text:'[a]?.[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'}}},
+{opcode:'me93',color1:'#7060d5',blockType:bol,text:'[a].[b].[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'}}},
+{opcode:'me94',color1:'#7060d5',blockType:bol,text:'[a]?.[b]?.[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'}}},
+{opcode:'me95',color1:'#7060d5',blockType:bol,text:'[a].[b].[c].[d]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'},d:{type:txt,defaultValue:'kr'}}},
+{opcode:'me96',color1:'#7060d5',blockType:bol,text:'[a]?.[b]?.[c]?.[d]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'pr'},d:{type:txt,defaultValue:'kr'}}},
+{opcode:'me7_2',blockType:com0,color1:'#7060d5',text:'[a].[b]=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me76',blockType:com0,color1:'#7060d5',text:'[a].[b]+=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me77',blockType:com0,color1:'#7060d5',text:'[a].[b]-=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me78',blockType:com0,color1:'#7060d5',text:'[a].[b]/=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me79',blockType:com0,color1:'#7060d5',text:'[a].[b]*=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me80',blockType:com0,color1:'#7060d5',text:'[a].[b]**=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me81',blockType:com0,color1:'#7060d5',text:'[a].[b]%=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me82',blockType:com0,color1:'#7060d5',text:'[a].[b]<<=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me83',blockType:com0,color1:'#7060d5',text:'[a].[b]>>=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me84',blockType:com0,color1:'#7060d5',text:'[a].[b]>>>=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me85',blockType:com0,color1:'#7060d5',text:'[a].[b]&=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me86',blockType:com0,color1:'#7060d5',text:'[a].[b]|=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me87',blockType:com0,color1:'#7060d5',text:'[a].[b]^=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me88',blockType:com0,color1:'#7060d5',text:'[a].[b]||=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me89',blockType:com0,color1:'#7060d5',text:'[a].[b]&&=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
+{opcode:'me90',blockType:com0,color1:'#7060d5',text:'[a].[b]??=[c]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:'tr'},c:{type:txt,defaultValue:'100'}}},
 {opcode:'me8',blockType:bol,text:'[a]in[b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:'tr'},b:{type:txt,defaultValue:''}}},
 {opcode:'me14',blockType:bol,text:'Object.is[a][b]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me32',blockType:rep,text:'getPrototypeOf[a]',hideFromPalette:dap,arguments:{a:{type:txt,defaultValue:''}}},
@@ -284,6 +284,7 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me54',blockType:bol,text:'[a]instanceof[b]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''},b:{type:txt,defaultValue:''}}},
 {opcode:'me121',blockType:bol,text:'isNaN[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me41',blockType:com0,text:'[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
+{opcode:'me172',blockType:com0,text:'//[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me119',blockType:bol,text:'[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:''}}},
 {opcode:'me71',blockType:rep,text:'Referencia variable[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:'mi variable'}}},
 {opcode:'me72',blockType:rep,text:'Referencia lista[a]',hideFromPalette:obs,arguments:{a:{type:txt,defaultValue:'lista-1'}}},
@@ -326,6 +327,7 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me150',blockType:com0,color1:'#c0390f',text:'debugger;',hideFromPalette:adv},
 {opcode:'me154',blockType:com0,color1:'#c0390f',text:'extraer codigo hasta este punto en window.fuenteTw',hideFromPalette:adv},
 {opcode:'me155',blockType:com0,color1:'#c0390f',text:'romper capa de compatibilidad(Alpha)',hideFromPalette:adv},
+{opcode:'me171',blockType:com0,color1:'#c0390f',text:'Borrar yield de bucle (beta)',hideFromPalette:adv},
 
 
 ],menus:{pr:{acceptReporters:0,items:['value','writable','enumerable','configurable']},
@@ -470,6 +472,6 @@ me166(ar,util){let Ident=util.thread.peekStack();
 if(!util.thread[Ident]){try{Object.keys(ar.b)}catch{delete util.thread[Ident];return 0;}util.thread[Ident]=[Object.keys(ar.b),0]}
 if(util.thread[Ident][1]<util.thread[Ident][0].length){util.target.lookupVariableByNameAndType(ar.a+'','').value=util.thread[Ident][0][util.thread[Ident][1]++];util.startBranch(1,true);}else
 {delete util.thread[Ident];}}
-me167(){}me168(){}me169(){}me170(){}
+me167(){}me168(){}me169(){}me170(){}me171(){}me172(){}
 
 }Scratch.extensions.register(new exps());})(Scratch);
