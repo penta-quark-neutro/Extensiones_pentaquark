@@ -69,7 +69,8 @@ ademas de unos bloques de acceso y ejecución de código.
 ⚠️permite ejecución arbitraria de código.
 ## Uniones
 es una extensión básica en desarrollo que permite crear uniones entre objetos, estas uniones son de coordenadas o direccion.
-por el momento cuenta con 12 modos de uniones.
+por el momento cuenta con 17 modos de uniones.
+implementa fisicas basicas.
 ## DirectorySystemHandle
 usando DirectorySystemHandle, es capas de accede a arboles de directorios, capaz de crear y leer archivos y directorios.
 y solo requiere una vez el acceso para manipular continuamente el directorio abierto y su contenido.
