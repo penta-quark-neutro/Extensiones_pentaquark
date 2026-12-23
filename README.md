@@ -82,3 +82,7 @@ puede crear multiples ventanas de renderizado, en las cuales con buferes se pued
 el renderizado ademas de las ventanas de renderizado, tambien es posible hacerla sobre objetos/sprites.
 el renderizado o computo se hace atraves de sombreadores/shaders que se construyen con la extension.
 compatible con Typedvector.
+## Compilador
+es una extensión dedicada a insertar código directo, a diferencia de otras extensiones, no se basa en eval
+ni imitar los resultados, el código escrito en el, se pasa al compilador como código directo para el generador.
+
