@@ -44,6 +44,7 @@ class Union{getInfo(){return {id:'Union',name:'Uniones',color1:'#0f44d2',color2:
 {opcode:'j6',blockType:com,hideFromPalette:ref,text:'desunir[a]',arguments:{a:{type:str,defaultValue:'referencia'}}},
 {opcode:'j23',blockType:com,hideFromPalette:ref,text:'Eliminar todas las uniones',disableMonitor:1},
 {opcode:'j12',blockType:com,hideFromPalette:ref,text:'revisar por uniones no existentes'},
+{opcode:'j43',blockType:com,hideFromPalette:ref,text:'extraer union[a]y pasar a[b]unir a[c]',arguments:{a:{type:num},b:{type:str,defaultValue:'referencia'},c:{type:str,defaultValue:'referencia(opcional)'}}},
 {opcode:'j21',blockType:rep,hideFromPalette:1,text:'referencia falsa(x[a]y[b]dir[c])',arguments:{a:{type:num},b:{type:num},c:{type:num}}},
 {blockType:"label",text:"Fisicas Unificadas",hideFromPalette:ref},//--------------------------------------------------------------------------------------------------------------
 {opcode:'j29',blockType:com,hideFromPalette:ref,text:'unificar fisicas de uniones Fs'},//j25(14),j28(16),j27(15),j11(8),j10(7)
@@ -95,7 +96,7 @@ if(un[0]==17){if(!fisicas){un[5]+=un[2],un[6]+=un[3],un[5]*=un[4],un[6]*=un[4];r
 }vm.runtime.redrawRequested=1;}
 j3(ar,util){if(typeof(ar.a)!='object'){return 0}if(!('unidat' in util.target)){util.target.unidat=[],ar.a.sx=0,ar.a.sy=0}if(util.target.unidat.findIndex(x=>x.includes(ar.a))==-1){util.target.unidat.push([2,ar.a,ar.b,ar.c])}else{util.target.unidat[util.target.unidat.findIndex(x=>x.includes(ar.a))]=[2,ar.a,ar.b,ar.c]}}
 j4(ar,util){if(typeof(ar.a)!='object'){return 0}if(!('unidat' in util.target)){util.target.unidat=[],ar.a.sx=0,ar.a.sy=0}if(util.target.unidat.findIndex(x=>x.includes(ar.a))==-1){util.target.unidat.push([3,ar.a,ar.b,ar.c])}else{util.target.unidat[util.target.unidat.findIndex(x=>x.includes(ar.a))]=[3,ar.a,ar.b,ar.c]}}
-j5(ar,util){return util.target.unidat}
+j5(ar,util){return util.target.unidat.toString()}
 j6(ar,util){if(typeof(ar.a)!='object'){return 0}if(!('unidat' in util.target)){return 0}if(util.target.unidat.findIndex(x=>x.includes(ar.a))==-1){return 0}else{util.target.unidat.splice(util.target.unidat.findIndex(x=>x.includes(ar.a)),1)}}
 j7(ar,util){if(typeof(ar.a)!='object'){return 0}if(!('unidat' in util.target)){util.target.unidat=[],ar.a.sx=0,ar.a.sy=0}if(util.target.unidat.findIndex(x=>x.includes(ar.a))==-1){util.target.unidat.push([4,ar.a,ar.b,ar.c,ar.d,ar.e,0,0])}else{util.target.unidat[util.target.unidat.findIndex(x=>x.includes(ar.a))]=[4,ar.a,ar.b,ar.c,ar.d,ar.e,0,0]}}
 j8(ar,util){if(typeof(ar.a)!='object'){return 0}if(!('unidat' in util.target)){util.target.unidat=[],ar.a.sx=0,ar.a.sy=0}if(util.target.unidat.findIndex(x=>x.includes(ar.a))==-1){util.target.unidat.push([5,ar.a,ar.b,ar.c,ar.d,ar.e,0])}else{util.target.unidat[util.target.unidat.findIndex(x=>x.includes(ar.a))]=[5,ar.a,ar.b,ar.c,ar.d,ar.e,0]}}
@@ -135,9 +136,9 @@ j22(ar,util){return !!(util.target.unidat?util.target.unidat.find((x)=>x.include
 j23(g,util){util.target.unidat=[]}
 j24(ar,util){if(typeof(ar.a)!='object'){return 0}if(!('unidat' in util.target)){util.target.unidat=[],ar.a.sx=0,ar.a.sy=0,util.target.sx=0,util.target.sy=0}if(util.target.unidat.findIndex(x=>x.includes(ar.a))==-1){util.target.unidat.push([13,ar.a,ar.b,ar.c,ar.d,0,0])}else{util.target.unidat[util.target.unidat.findIndex(x=>x.includes(ar.a))]=[13,ar.a,ar.b,ar.c,ar.d,0,0]}}
 j25(ar,util){if(typeof(ar.a)!='object'){return 0}if(!('unidat' in util.target)){util.target.unidat=[],ar.a.sx=0,ar.a.sy=0,util.target.sx=0,util.target.sy=0}if(util.target.unidat.findIndex(x=>x.includes(ar.a))==-1){util.target.unidat.push([14,ar.a,ar.b,ar.c,ar.d,ar.e,ar.f,0,0,0,0,0,0])}else{util.target.unidat[util.target.unidat.findIndex(x=>x.includes(ar.a))]=[14,ar.a,ar.b,ar.c,ar.d,ar.e,ar.f,0,0,0,0,0,0]}}
-j26(ar,util){
+j26(ar,util){let obje=null;
 for(let targ of vm.runtime.targets){if(targ.unidat){
-for(let un of targ){obje=un[1];
+for(let un of targ.unidat){obje=un[1];
 if(un[0]==1){renderer._allDrawables[obje.drawableID].updatePosition([obje.x=un[2]+targ.x,obje.y=un[3]+targ.y])}
 if(un[0]==2){let dis=un[2]-Math.hypot(targ.x-obje.x,targ.y-obje.y),od=obje.direction;obje.direction=Math.atan2(targ.x-obje.x,targ.y-obje.y);renderer._allDrawables[obje.drawableID].updatePosition([obje.x-=dis*Math.sin(obje.direction),obje.y-=dis*Math.cos(obje.direction)]);obje.setDirection((un[3]?od:obje.direction))}
 if(un[0]==3){let dis=Math.hypot(targ.x-obje.x,targ.y-obje.y),od=obje.direction;if(dis>un[2]){dis=un[2]-dis,obje.direction=Math.atan2(targ.x-obje.x,targ.y-obje.y);renderer._allDrawables[obje.drawableID].updatePosition([obje.x-=dis*Math.sin(obje.direction),obje.y-=dis*Math.cos(obje.direction)]);obje.setDirection((un[3]?od:obje.direction))}}
@@ -172,5 +173,5 @@ j39(ar,util){util.target.sy=ar.a}
 j40(ar,{target}){return target.dx}
 j41(ar,{target}){return target.dy}
 j42(ar,util){if(typeof(ar.a)!='object'){return 0}if(!('unidat' in util.target)){util.target.unidat=[],ar.a.sx=0,ar.a.sy=0}if(util.target.unidat.findIndex(x=>x.includes(ar.a))==-1){util.target.unidat.push([17,ar.a,ar.b,ar.c,ar.d,0,0])}else{util.target.unidat[util.target.unidat.findIndex(x=>x.includes(ar.a))]=[17,ar.a,ar.b,ar.c,ar.d,0,0]}}
-
+j43(ar,util){if(typeof(ar.b)!='object'){return 0}if(!('unidat' in ar.b)){ar.b.unidat=[],ar.b.sx=0,ar.b.sy=0}let k=util.target.unidat.splice(ar.a,1)[0];if(typeof(ar.c)=='object'){k[1]=ar.c};ar.b.unidat.push(k)}
 }Scratch.extensions.register(new Union());})(Scratch);

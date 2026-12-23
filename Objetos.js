@@ -71,7 +71,12 @@ if(cad2[props]=='[Udf]'){cad2[props]=undefined}if(cad2[props]=='[null]'){cad2[pr
 }}else{if(Array.isArray(cad2)){cad2=reconstruccion(cad2,trusted)}else{if(cad2=='[null]'){cad2=null}
 if(cad2=='[Infinity]'){cad2=Infinity}if(cad2=='[-Infinity]'){cad2=-Infinity}if(cad2=='[Na]'){cad2=NaN}if(cad2=='[Udf]'){cad2=undefined}}}return cad2}
 //---------------------------------bloques de inyeccion y alteracion de fuente
+
+function entrada(thisl,id,inp,shadow){let a=thisl.target.blocks._blocks[id].inputs[inp][shadow];//funcion por Neutral Auream, en shadow debe ir "shadow" o "block" string
+return thisl.target.blocks._blocks[a].fields.TEXT.value;}
+
 //codigo extraido y modificado de una extencion de SharkPool apoyada por FurryR, de github...
+
 const exports=vm.exports.i_will_not_ask_for_help_when_these_break();
 if(exports){
 const {JSGenerator,ScriptTreeGenerator}=exports;
@@ -85,7 +90,10 @@ case"exps_me158":return{kind:"exps.me158",id:block.id};case"exps_me159":return{k
 case"exps_me167":return{kind:"exps.me167",id:block.id};case"exps_me168":return{kind:"exps.me168",id:block.id};
 case"exps_me169":return{kind:"exps.me169",id:block.id};case"exps_me170":return{kind:"exps.me170",id:block.id};
 case"exps_me171":return{kind:"exps.me171",id:block.id};case"exps_me172":return{kind:"exps.me172",id:block.id};
+case"exps_me188":return{kind:"exps.me188",id:block.id};case"exps_me189":return{kind:"exps.me189",id:block.id};
+case"exps_me190":return{kind:"exps.me190",id:block.id};case"exps_me191":return{kind:"exps.me191",id:block.id};
 default:return _ogIRdescendStack.call(this, block);}};
+
 const _ogJSdescendStack = JSGenerator.prototype.descendStackedBlock;
 JSGenerator.prototype.descendStackedBlock=function(node){switch(node.kind){
 case"exps.me147":{this.source+="break;\n";break;}
@@ -114,7 +122,12 @@ case"exps.me169":{this.source+="}finally{\n";break;}
 case"exps.me170":{this.source+="}\n";break;}
 case"exps.me171":{this.source=this.source.split('yield;').slice(0,-1).join('yield;')+'}';break;}
 case"exps.me172":{break;}
+case"exps.me188":{this.source+="//"+entrada(this,node.id,'a','shadow')+"\n debugger;";break;}
+case"exps.me189":{this.source+=entrada(this,node.id,'Z','shadow');break;}
+case"exps.me190":{this.source+=this.target.lookupVariableByNameAndType(entrada(this,node.id,'Z','shadow')+'','').value;break;}
+case"exps.me191":{let yy=entrada(this,node.id,'Z','shadow').split(',');this.source+=this.target.lookupVariableByNameAndType(yy[0]+'','list').value[yy[1]];break;}
 default:return _ogJSdescendStack.call(this, node);}};}
+
 //---------------------------------fin de bloques de inyeccion y prueba
 
 /*esto es experimental y aun no funciona
@@ -333,19 +346,22 @@ class exps{getInfo(){return {id:'exps',name:'exps',color1:'#984905',color2:'#763
 {opcode:'me146',blockType:rep,color1:'#c0390f',text:'threads de este objeto',hideFromPalette:adv,disableMonitor:1},
 {opcode:'me141',blockType:rep,color1:'#c0390f',text:'exps',hideFromPalette:adv,disableMonitor:1},
 {opcode:'me144',blockType:com0,color1:'#c0390f',text:'remplazar Generador con[a]',hideFromPalette:adv,arguments:{a:{type:txt,defaultValue:'[object Generator] o ƒ o txt'}}},
-{opcode:'me145',blockType:com0,color1:'#c0390f',text:'retirar thread[a]',isTerminal:1,hideFromPalette:adv,arguments:{a:{type:txt,defaultValue:''}}},
-{opcode:'me151',blockType:com0,color1:'#c0390f',text:'carga util[Z]',hideFromPalette:adv,arguments:{Z:{type:txt,defaultValue:'target.mira="funciona";'}}},
-{opcode:'me156',blockType:com0,color1:'#c0390f',text:'carga util var[Z]',hideFromPalette:adv,arguments:{Z:{type:txt,defaultValue:'variable'}}},
-{opcode:'me157',blockType:com0,color1:'#c0390f',text:'carga util lista[Z]',hideFromPalette:adv,arguments:{Z:{type:txt,defaultValue:'lista1,0'}}},
-{opcode:'me152',blockType:com0,color1:'#c0390f',text:'inyectar',hideFromPalette:adv},
-{opcode:'me158',blockType:com0,color1:'#c0390f',text:'inyectar var',hideFromPalette:adv},
-{opcode:'me159',blockType:com0,color1:'#c0390f',text:'inyectar lista',hideFromPalette:adv},
-{opcode:'me153',blockType:com0,color1:'#c0390f',text:'/ n',hideFromPalette:adv},
+{opcode:'me145',blockType:com0,color1:'#c0390f',text:'retirar thread[a]',hideFromPalette:adv,arguments:{a:{type:txt,defaultValue:''}}},
+{opcode:'me151',blockType:com0,color1:'#c0390f',text:'carga util[Z]',hideFromPalette:1,arguments:{Z:{type:txt,defaultValue:'target.mira="funciona";'}}},
+{opcode:'me156',blockType:com0,color1:'#c0390f',text:'carga util var[Z]',hideFromPalette:1,arguments:{Z:{type:txt,defaultValue:'variable'}}},
+{opcode:'me157',blockType:com0,color1:'#c0390f',text:'carga util lista[Z]',hideFromPalette:1,arguments:{Z:{type:txt,defaultValue:'lista1,0'}}},
+{opcode:'me152',blockType:com0,color1:'#c0390f',text:'inyectar',hideFromPalette:1},
+{opcode:'me158',blockType:com0,color1:'#c0390f',text:'inyectar var',hideFromPalette:1},
+{opcode:'me159',blockType:com0,color1:'#c0390f',text:'inyectar lista',hideFromPalette:1},
+{opcode:'me189',blockType:com0,color1:'#c0390f',text:'Linea[Z]',hideFromPalette:adv,arguments:{Z:{type:txt,defaultValue:'target.mira="funciona";'}}},
+{opcode:'me190',blockType:com0,color1:'#c0390f',text:'codigo desde var[Z]',hideFromPalette:adv,arguments:{Z:{type:txt,defaultValue:'variable'}}},
+{opcode:'me191',blockType:com0,color1:'#c0390f',text:'codigo desde lista[Z]',hideFromPalette:adv,arguments:{Z:{type:txt,defaultValue:'lista1,0'}}},
+{opcode:'me153',blockType:com0,color1:'#c0390f',text:'\\n',hideFromPalette:adv},
 {opcode:'me150',blockType:com0,color1:'#c0390f',text:'debugger;',hideFromPalette:adv},
 {opcode:'me154',blockType:com0,color1:'#c0390f',text:'extraer codigo hasta este punto en window.fuenteTw',hideFromPalette:adv},
 {opcode:'me155',blockType:com0,color1:'#c0390f',text:'romper capa de compatibilidad(Alpha)',hideFromPalette:adv},
 {opcode:'me171',blockType:com0,color1:'#c0390f',text:'Borrar yield de bucle (beta)',hideFromPalette:adv},
-
+{opcode:'me188',blockType:bol,text:'test[a]',hideFromPalette:1,arguments:{a:{type:txt,defaultValue:''}}},
 
 ],menus:{pr:{acceptReporters:0,items:['value','writable','enumerable','configurable']},
 in:{acceptReporters:0,items:['vm','target','util','Scratch','Math','Atomics','Reflect','Object','Symbol','Array','String','window','crypto','Map','Set','WeakMap','WeakSet','WeakRef','twgl','gl','Proxy','navigator','FloatCadenaMarkov','blockly','BigInt','ArrayBuffer','DataView','Number','Uint8ClampedArray','Uint8Array','Uint16Array','Uint32Array','Int8Array','Int16Array','Int32Array','Float16Array','Float32Array','Float64Array','BigInt64Array','BigUint64Array','Iterator','Function','Blob','Date']},
@@ -506,5 +522,7 @@ me184(ar){return ar.a[ar.b]^=ar.c}
 me185(ar){return ar.a[ar.b]||=ar.c}
 me186(ar){return ar.a[ar.b]&&=ar.c}
 me187(ar){return ar.a[ar.b]??=ar.c}
+me188(ar){}
+me189(){}me190(){}me191(){}
 
 }Scratch.extensions.register(new exps());})(Scratch);
