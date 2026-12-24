@@ -57,21 +57,21 @@ class vectorr{getInfo(){return{id:'vectorr',name:'vectorr',color1:'#a4a4a4',colo
 {opcode:'Rotacion',blockType:rep,text:'3DRotar[a]en eje[b][c]grados',hideFromPalette:ops,arguments:{a:{type:txt},b:{type:num},c:{type:num,defaultValue:'45'}}},
 {opcode:'Rotacion2',blockType:rep,text:'3DRotar lista[a]en eje[b][c]grados',hideFromPalette:ops,arguments:{a:{type:txt},b:{type:num},c:{type:num,defaultValue:'45'}}},
 {blockType:"label",text:"vectores",hideFromPalette:vecs},//--------------------------------------------------------------------------------------------------------------------------------
-{opcode:'pt',blockType:eva,text:'[a]〚[b]〛',hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'2'}}},
+{opcode:'pt',blockType:eva,text:['[a][','[b]]'],hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'2'}}},
 {opcode:'att',blockType:eva,text:'[a].at[b]',hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'2'}}},
 {opcode:'withh',blockType:rep,text:'[a].with[b][c]',hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'0'},c:{type:txt,defaultValue:'2'}}},
 {opcode:'arr',blockType:rep,text:'arr[a]',hideFromPalette:vecs,arguments:{a:{type:txt,defaultValue:'1,5,8'}}},
 {opcode:'arrf',blockType:rep,text:'Array.from[a]',hideFromPalette:vecs,arguments:{a:{type:txt}}},
 {opcode:'arrfA',blockType:rep,text:'Array.fromAsync[a]',hideFromPalette:vecs,arguments:{a:{type:txt}}},
 {opcode:'le',blockType:rep,text:'length[a]',hideFromPalette:vecs,arguments:{a:{type:txt}}},
-{opcode:'rpt',blockType:rep,text:'[a]〚[b]〛=[c]',hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'0'},c:{type:txt,defaultValue:'10'}}},
-{opcode:'rpt2',blockType:com,text:'[a]〚[b]〛=[c]',hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'0'},c:{type:txt,defaultValue:'10'}}},
-{opcode:'rpt3',blockType:com,text:'[a]〚[b]〛[tip][c]',hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'0'},c:{type:txt,defaultValue:'10'},tip:{type:txt,menu:'Asig'}}},
+{opcode:'rpt',blockType:rep,text:['[a][','[b]]=[c]'],hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'0'},c:{type:txt,defaultValue:'10'}}},
+{opcode:'rpt2',blockType:com,text:['[a][','[b]]=[c]'],hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'0'},c:{type:txt,defaultValue:'10'}}},
+{opcode:'rpt3',blockType:com,text:['[a][','[b]][tip][c]'],hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'0'},c:{type:txt,defaultValue:'10'},tip:{type:txt,menu:'Asig'}}},
 {opcode:'gen0',blockType:rep,text:'Array[a]',hideFromPalette:vecs,arguments:{a:{type:num,defaultValue:'12'}}},
 {opcode:'gen',blockType:rep,text:'Array[a]B[b]',hideFromPalette:vecs,arguments:{a:{type:num,defaultValue:'12'},b:{type:num,defaultValue:'3'}}},
 {opcode:'gen2',blockType:rep,text:'Array[a]rand B[b]C[c]',hideFromPalette:vecs,arguments:{a:{type:num,defaultValue:'12'},b:{type:num,defaultValue:'70'},c:{type:num,defaultValue:'10'}}},
 {opcode:'arentries',blockType:rep,text:'[a].entries',hideFromPalette:vecs,arguments:{a:{type:txt}}},
-{opcode:'aritera',blockType:rep,text:'[a]〚Symbol.iterator〛()',hideFromPalette:vecs,arguments:{a:{type:txt}}},
+{opcode:'aritera',blockType:rep,text:['[a][','Symbol.iterator]()'],hideFromPalette:vecs,arguments:{a:{type:txt}}},
 {opcode:'arnex',blockType:rep,text:'[a].next',hideFromPalette:vecs,arguments:{a:{type:txt}}},
 {opcode:'pu',blockType:com,text:'[a].push[b]',hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'9'}}},
 {opcode:'unsh',blockType:com,text:'[a].unshift[b]',hideFromPalette:vecs,arguments:{a:{type:txt},b:{type:txt,defaultValue:'9'}}},
@@ -130,24 +130,24 @@ class vectorr{getInfo(){return{id:'vectorr',name:'vectorr',color1:'#a4a4a4',colo
 {opcode:'cu7',blockType:rep,text:'[a][b][c][d][e][f]',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt},f:{type:txt}}},
 {opcode:'cu8',blockType:rep,text:'[a][b][c][d][e][f][g]',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt},f:{type:txt},g:{type:txt}}},
 {opcode:'cu5',blockType:rep,text:'[a][b][c][d][e][f][g][h]',hideFromPalette:tup&&oct,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt},f:{type:txt},g:{type:txt},h:{type:txt}}},
-{opcode:'pt2',blockType:rep,text:'[a]〚[b]〛〚[c]〛',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
-{opcode:'pt3',blockType:rep,text:'[a]〚[b]〛〚[c]〛〚[d]〛',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt}}},
-{opcode:'pt4',blockType:rep,text:'[a]〚[b]〛〚[c]〛〚[d]〛〚[e]〛',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt}}},
-{opcode:'rpt4',blockType:com,text:'[a]〚[b]〛=[c],〚[d]〛=[e]',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt}}},
-{opcode:'rpt5',blockType:com,text:'[a]〚[b]〛=[c],〚[d]〛=[e],〚[f]〛=[g]',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt},f:{type:txt},g:{type:txt}}},
-{opcode:'rpt6',blockType:com,text:'[a]〚[b]〛=[c],〚[d]〛=[e],〚[f]〛=[g],〚[h]〛=[i]',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt},f:{type:txt},g:{type:txt},h:{type:txt},i:{type:txt}}},
-{opcode:'rpt18',blockType:com,text:'[a]〚[b]〛〚[c]〛=[d]',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt}}},
-{opcode:'rpt19',blockType:com,text:'[a]〚[b]〛〚[c]〛〚[d]〛=[e]',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt}}},
-{opcode:'rpt20',blockType:com,text:'[a]〚[b]〛〚[c]〛〚[d]〛〚[e]〛=[f]',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt},f:{type:txt}}},
+{opcode:'pt2',blockType:rep,text:['[a][','[b]][','[c]]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
+{opcode:'pt3',blockType:rep,text:['[a][','[b]][','[c]][','[d]]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt}}},
+{opcode:'pt4',blockType:rep,text:['[a][','[b]][','[c]][','[d]][','[e]]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt}}},
+{opcode:'rpt4',blockType:com,text:['[a][','[b]]=[c],[','[d]]=[e]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt}}},
+{opcode:'rpt5',blockType:com,text:['[a][','[b]]=[c],[','[d]]=[e],[','[f]]=[g]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt},f:{type:txt},g:{type:txt}}},
+{opcode:'rpt6',blockType:com,text:['[a][','[b]]=[c],[','[d]]=[e],[','[f]]=[g],[[h]',']=[i]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt},f:{type:txt},g:{type:txt},h:{type:txt},i:{type:txt}}},
+{opcode:'rpt18',blockType:com,text:['[a][','[b]][','[c]',']=[d]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt}}},
+{opcode:'rpt19',blockType:com,text:['[a][','[b]][','[c]','][','[d]',']=[e]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt}}},
+{opcode:'rpt20',blockType:com,text:['[a][','[b]][','[c]','][','[d]','][','[e]',']=[f]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt},c:{type:txt},d:{type:txt},e:{type:txt},f:{type:txt}}},
 {opcode:'rpt7',blockType:com,text:'〚...[a]〛=〚...[b]〛',hideFromPalette:true,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'rpt8',blockType:rep,text:'++[a]〚[b]〛',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'rpt9',blockType:rep,text:'--[a]〚[b]〛',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'rpt10',blockType:rep,text:'[a]〚[b]〛++',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'rpt11',blockType:rep,text:'[a]〚[b]〛--',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'rpt12',blockType:com,text:'++[a]〚[b]〛',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'rpt13',blockType:com,text:'--[a]〚[b]〛',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'rpt14',blockType:com,text:'[a]〚[b]〛++',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'rpt15',blockType:com,text:'[a]〚[b]〛--',hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'rpt8',blockType:rep,text:['++[a][','[b]]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'rpt9',blockType:rep,text:['--[a][','[b]]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'rpt10',blockType:rep,text:['[a][','[b]]++'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'rpt11',blockType:rep,text:['[a][','[b]]--'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'rpt12',blockType:com,text:['++[a][','[b]]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'rpt13',blockType:com,text:['--[a][','[b]]'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'rpt14',blockType:com,text:['[a][','[b]]++'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'rpt15',blockType:com,text:['[a][','[b]]--'],hideFromPalette:tup,arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'rpt16',blockType:rep,text:'lista[a]',hideFromPalette:tup,arguments:{a:{type:txt,defaultValue:'lista_1'}}},
 {opcode:'rpt17',blockType:com,text:'lista[a]=[b]',hideFromPalette:tup,arguments:{a:{type:txt,defaultValue:'lista_1'},b:{type:txt}}},
 {blockType:"label",text:"Obj.vec o propiedad",hideFromPalette:prop},//--------------------------------------------------------------------------------------------------------------------------------
@@ -186,6 +186,7 @@ class vectorr{getInfo(){return{id:'vectorr',name:'vectorr',color1:'#a4a4a4',colo
 {opcode:'s21',blockType:com,text:'apuntar a[a]',hideFromPalette:prop,arguments:{a:{type:txt,defaultValue:'referencia'}}},
 {opcode:'s22',blockType:com,text:'dar direccion de[a]',hideFromPalette:prop,arguments:{a:{type:txt,defaultValue:'referencia'}}},
 {opcode:'s25',blockType:com,text:'dar direccion y posicion de[a]',hideFromPalette:prop,arguments:{a:{type:txt,defaultValue:'referencia'}}},
+{opcode:'s48',blockType:com,text:'mi direccion y posicion a[a]',hideFromPalette:prop,arguments:{a:{type:txt,defaultValue:'referencia'}}},
 {opcode:'s23',blockType:com,text:'[b]apuntar a[a]',hideFromPalette:prop,arguments:{a:{type:txt,defaultValue:'referencia'},b:{type:txt,defaultValue:'referencia'}}},
 {opcode:'s24',blockType:com,text:'Eliminar[a]',hideFromPalette:prop,arguments:{a:{type:txt,defaultValue:'referencia'}}},
 {opcode:'s38',blockType:com,text:'Eliminar lista[a]',hideFromPalette:prop,arguments:{a:{type:txt,defaultValue:'[referencia,...]'}}},
@@ -205,12 +206,12 @@ class vectorr{getInfo(){return{id:'vectorr',name:'vectorr',color1:'#a4a4a4',colo
 {opcode:'s42',blockType:com,text:'Detener todo excepto lista[a]',hideFromPalette:prop,arguments:{a:{type:txt,defaultValue:'[referencia,...]'}}},
 {opcode:'s43',blockType:com,text:'Despausar todo',hideFromPalette:prop},
 {opcode:'s44',blockType:com,text:'Despausar todo excepto lista[a]',hideFromPalette:prop,arguments:{a:{type:txt,defaultValue:'[referencia,...]'}}},
-{blockType:"label",text:"Global",hideFromPalette:glo},//--------------------------------------------------------------------------------------------------------------------------------
+{blockType:"label",text:"Global (Descontinuado)",hideFromPalette:glo},//--------------------------------------------------------------------------------------------------------------------------------
 {opcode:'Gv1',blockType:com,text:'push[t]Gv',hideFromPalette:glo,arguments:{t:{type:txt,defaultValue:'L'}}},
 {opcode:'Gv4',blockType:com,text:'concat[t]Gv',hideFromPalette:glo,arguments:{t:{type:txt,defaultValue:'L'}}},
 {opcode:'Gv2',blockType:rep,text:'Gv',hideFromPalette:glo,disableMonitor:1},
 {opcode:'Gv3',blockType:com,text:'Gv=[t]',hideFromPalette:glo,arguments:{t:{type:txt}}},
-{blockType:"label",text:"Vector global almacenado",hideFromPalette:glo},//---------------------------------------------------------------------------------------------------------
+{blockType:"label",text:"Vector global almacenado (Descontinuado)",hideFromPalette:glo},//---------------------------------------------------------------------------------------------------------
 {opcode:'Gv6',blockType:com,text:'push[t]VGP',hideFromPalette:glo,arguments:{t:{type:txt,defaultValue:'L'}}},
 {opcode:'Gv8',blockType:rep,text:'VGP',hideFromPalette:glo,disableMonitor:1},
 {opcode:'Gv9',blockType:com,text:'VGP=[t]',hideFromPalette:glo,arguments:{t:{type:txt}}},
@@ -330,7 +331,7 @@ class vectorr{getInfo(){return{id:'vectorr',name:'vectorr',color1:'#a4a4a4',colo
 ],menus:{
 outs:{acceptReporters:0,items:['+','-','*','/','**','%','LogB','sen','cos','tan','sign','abs','rampa','lim+','lim-','int','arcsen','arccos','arctan','e^','Ln','Log10','Log2','|','&','^','~','<<','>>','>>>','tofixed','[x]','ƒ->','parse','stringify','senh','cosh','tanh','asenh','acosh','atanh','min','max','fround','f16round','round','trunc']},
 outs2:{acceptReporters:0,items:['+','-','*','/','**','%','LogB','sen','cos','tan','sign','abs','rampa','lim+','lim-','int','arcsen','arccos','arctan','e^','Ln','Log10','Log2','|','&','^','~','<<','>>','>>>','tofixed','ƒ->','senh','cosh','tanh','asenh','acosh','atanh']},
-Filt:{acceptReporters:0,items:['==','===','<','>','>=','<=','!=','includes','!includes','Reflect.has','!Reflect.has','typeof','!isNaN','isNaN','[x]','ƒ->']},
+Filt:{acceptReporters:0,items:['==','===','<','>','>=','<=','!=','includes','!includes','Reflect.has','!Reflect.has','typeof','!isNaN','isNaN','[x]','ƒ->','instanceof']},
 Asig:{acceptReporters:1,items:['=','+=','-=','/=','*=','**=','<<=','??=','%=','>>=','>>>=','|=','&=','^=','||=','&&=']},
 figs:{acceptReporters:0,items:['circulos','cuadrados','rectangulos']},
 redu:{acceptReporters:1,items:['+','-','*','/','**','|','&','^','max','min']}}
@@ -548,6 +549,7 @@ case'==':return ar.a.filter(dat=>(dat==ar.b ? 1:0));case'===':return ar.a.filter
 case'<':return ar.a.filter(dat=>(dat<ar.b ? 1:0));case'>':return ar.a.filter(dat=>(dat>ar.b ? 1:0));case'>=':return ar.a.filter(dat=>(dat>=ar.b ? 1:0));case'<=':return ar.a.filter(dat=>(dat<=ar.b ? 1:0));
 case'!=':return ar.a.filter(dat=>(dat!=ar.b ? 1:0));case'includes':return ar.a.filter(dat=>dat.toString().includes(ar.b));case'!includes':return ar.a.filter(dat=>!(dat.toString().includes(ar.b)));case'Reflect.has':return ar.a.filter(dat=>Reflect.has(dat,ar.b));
 case'!Reflect.has':return ar.a.filter(dat=>!(Reflect.has(dat,ar.b)));case'typeof':return ar.a.filter(dat=>typeof(dat)==ar.b);case'!isNaN':return ar.a.filter(k=>!isNaN(k));case'ƒ->':return ar.a.filter(ar.b);case'[x]':return ar.a.filter(k=>(k[ar.b]?true:false));
+case'instanceof':return ar.a.filter(k=>k instanceof ar.b);
 }}
 reduc(ar){switch(ar.ou){
 case'+':return ar.a.reduce((ac,an)=>ac+an,ar.b);case'-':return ar.a.reduce((ac,an)=>ac-an,ar.b);case'*':return ar.a.reduce((ac,an)=>ac*an,ar.b);case'/':return ar.a.reduce((ac,an)=>ac/an,ar.b);
@@ -802,5 +804,6 @@ norm(ar){return Math.max(...ar.a.map(x=>Math.abs(x)))}
 s46(ar){for(let U of ar.a){U.setVisible(true)}}
 s47(ar){for(let U of ar.a){U.setVisible(false)}}
 fill3(ar){ar.a.fill(ar.b,ar.c,ar.d)}
+s48(ar,util){ar.a.setXY(util.target.x,util.taret.y);ar.a.setDirection(util.target.direction)}
 
 }Scratch.extensions.register(new vectorr());})(Scratch);
