@@ -25,6 +25,20 @@ case'sound_volume':{return 'target.volume'}
 case'com_co39':{return entrada(thisl,c.id,'a')+','+entrada(thisl,c.id,'b');}
 case'com_co41':{return '\n';}
 case'com_co42':{return entrada(thisl,c.id,'a')+'.'+entrada(thisl,c.id,'b');}
+case'com_co43':{return entrada(thisl,c.id,'a')+'('+entrada(thisl,c.id,'b')+')';}
+case'com_co44':{return entrada(thisl,c.id,'a')+';';}
+case'com_co45':{return '...'+entrada(thisl,c.id,'a');}
+case'com_co46':{return entrada(thisl,c.id,'a')+'+'+entrada(thisl,c.id,'b');}
+case'com_co47':{return entrada(thisl,c.id,'a')+'-'+entrada(thisl,c.id,'b');}
+case'com_co48':{return entrada(thisl,c.id,'a')+'*'+entrada(thisl,c.id,'b');}
+case'com_co49':{return entrada(thisl,c.id,'a')+'/'+entrada(thisl,c.id,'b');}
+case'com_co50':{return entrada(thisl,c.id,'a')+'**'+entrada(thisl,c.id,'b');}
+case'com_co51':{return entrada(thisl,c.id,'a')+'&&'+entrada(thisl,c.id,'b');}
+case'com_co52':{return entrada(thisl,c.id,'a')+'||'+entrada(thisl,c.id,'b');}
+case'com_co53':{return entrada(thisl,c.id,'a')+'&'+entrada(thisl,c.id,'b');}
+case'com_co54':{return entrada(thisl,c.id,'a')+'|'+entrada(thisl,c.id,'b');}
+case'com_co55':{return entrada(thisl,c.id,'a')+'^'+entrada(thisl,c.id,'b');}
+case'com_co57':{return '('+entrada(thisl,c.id,'a')+')';}
 
 }
 }}
@@ -49,7 +63,7 @@ case"com_co26":return{kind:"com.co26",id:block.id};case"com_co27":return{kind:"c
 case"com_co28":return{kind:"com.co28",id:block.id};case"com_co29":return{kind:"com.co29",id:block.id};
 case"com_co30":return{kind:"com.co30",id:block.id};case"com_co31":return{kind:"com.co31",id:block.id};
 case"com_co36":return{kind:"com.co36",id:block.id};case"com_co38":return{kind:"com.co38",id:block.id};
-case"com_co40":return{kind:"com.co40",id:block.id};
+case"com_co40":return{kind:"com.co40",id:block.id};case"com_co56":return{kind:"com.co56",id:block.id};
 default:return _ogIRdescendStack.call(this, block);}};
 const _ogJSdescendStack = JSGenerator.prototype.descendStackedBlock;
 JSGenerator.prototype.descendStackedBlock=function(node){switch(node.kind){
@@ -76,7 +90,7 @@ case"com.co23":{this.source+="}else{";break;}
 case"com.co24":{this.source+='{'+entrada(this,node.id,'a')+'}';break;}
 case"com.co25":{this.source+='['+entrada(this,node.id,'a')+']';break;}
 case"com.co26":{this.source+='('+entrada(this,node.id,'a')+'?'+entrada(this,node.id,'b')+':'+entrada(this,node.id,'c')+')';break;}
-case"com.co27":{this.source+='switch('+entrada(this,node.id,'a')+'){';break;}
+case"com.co27":{this.source+='switch('+entrada(this,node.id,'a')+')';break;}
 case"com.co28":{this.source+='case '+entrada(this,node.id,'a')+':';break;}
 case"com.co29":{this.source+='case '+entrada(this,node.id,'a')+':{'+entrada(this,node.id,'b')+'}\n';break;}
 case"com.co30":{this.source+=entrada(this,node.id,'a')+'}';break;}
@@ -84,6 +98,7 @@ case"com.co31":{this.source+='{'+entrada(this,node.id,'a');break;}
 case"com.co36":{this.source+=entrada(this,node.id,'a')+'('+entrada(this,node.id,'b')+');\n';break;}
 case"com.co38":{this.source+=entrada(this,node.id,'a')+entrada(this,node.id,'b');break;}
 case"com.co40":{this.source+='\n';break;}
+case"com.co56":{this.source+='('+entrada(this,node.id,'a')+')';break;}
 
 default:return _ogJSdescendStack.call(this, node);}};
 
@@ -95,24 +110,32 @@ default:return _ogJSdescendStack.call(this, node);}};
 //---------------------------------fin
 
 const com0=Scratch.BlockType.COMMAND,vgbb=Scratch.BlockType.BUTTON,str0=Scratch.ArgumentType.STRING,bol=Scratch.BlockType.BOOLEAN,bol1=Scratch.ArgumentType.BOOLEAN,txt=Scratch.ArgumentType.STRING;
-let ato=1
+let ato=1,sen=0;
 if(!Scratch.extensions.unsandboxed){throw new Error('This extension must run unsandboxed');}
 class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'#ffff00',color3:'#00ffff',blocks: [
 {func:'herr0',blockType:vgbb,text:'Redes pentaquark'},
 {func:'herr1',blockType:vgbb,text:'Atomos'},
+{func:'herr2',blockType:vgbb,text:'sentencias'},
 {opcode:'co0',blockType:com0,text:'{',hideFromPalette:ato},{opcode:'co1',blockType:com0,text:'}',hideFromPalette:ato},
 {opcode:'co2',blockType:com0,text:':',hideFromPalette:ato},{opcode:'co3',blockType:com0,text:',',hideFromPalette:ato},
 {opcode:'co4',blockType:com0,text:'(',hideFromPalette:ato},{opcode:'co5',blockType:com0,text:')',hideFromPalette:ato},
 {opcode:'co6',blockType:com0,text:'[',hideFromPalette:ato},{opcode:'co7',blockType:com0,text:']',hideFromPalette:ato},
 {opcode:'co8',blockType:com0,text:';',hideFromPalette:ato},{opcode:'co19',blockType:com0,text:'?',hideFromPalette:ato},
-{opcode:'co9',blockType:com0,text:'while([a])',arguments:{a:{type:txt}}},
-{opcode:'co10',blockType:com0,text:'for([a])',arguments:{a:{type:txt}}},
-{opcode:'co16',blockType:com0,text:'if([a])',arguments:{a:{type:txt}}},
-{opcode:'co11',blockType:com0,text:'var[a]=[b];',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co12',blockType:com0,text:'let[a]=[b];',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co13',blockType:com0,text:'const[a]=[b];',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co17',blockType:com0,text:'const[a]=TwVar[b];',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co18',blockType:com0,text:'const[a]=TwList[b];',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co9',blockType:com0,text:'while([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co10',blockType:com0,text:'for([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co16',blockType:com0,text:'if([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co23',blockType:com0,text:'}else{',hideFromPalette:sen},
+{opcode:'co27',blockType:com0,text:'switch([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co28',blockType:com0,text:'case [a]:',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co29',blockType:com0,text:'case [a]:{[b]}',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co20',blockType:com0,text:'try{',hideFromPalette:sen},
+{opcode:'co21',blockType:com0,text:'}catch([a]){',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co22',blockType:com0,text:'}finally{',hideFromPalette:sen},
+{opcode:'co11',blockType:com0,text:'var[a]=[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co12',blockType:com0,text:'let[a]=[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co13',blockType:com0,text:'const[a]=[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co17',blockType:com0,text:'const[a]=TwVar[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co18',blockType:com0,text:'const[a]=TwList[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co14',blockType:com0,text:'linea[a];',arguments:{a:{type:txt}}},//tecnicamente solo este y el siguente bloque son necesarios, lo demas es comodidad y orden
 {opcode:'co15',blockType:com0,text:'linea[a]',arguments:{a:{type:txt}}},
 {opcode:'co38',blockType:com0,text:'linea[a][b]',arguments:{a:{type:txt},b:{type:txt}}},
@@ -120,22 +143,32 @@ class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'
 {opcode:'co37',blockType:bol,text:'[a][b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co39',blockType:bol,text:'[a],[b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co42',blockType:bol,text:'[a].[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co20',blockType:com0,text:'try{'},
-{opcode:'co21',blockType:com0,text:'}catch([a]){',arguments:{a:{type:txt}}},
-{opcode:'co22',blockType:com0,text:'}finally{'},
-{opcode:'co23',blockType:com0,text:'}else{'},
+{opcode:'co46',blockType:bol,text:'[a]+[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co47',blockType:bol,text:'[a]-[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co48',blockType:bol,text:'[a]*[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co49',blockType:bol,text:'[a]/[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co50',blockType:bol,text:'[a]**[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co51',blockType:bol,text:'[a]&&[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co52',blockType:bol,text:'[a]||[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co53',blockType:bol,text:'[a]&[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co54',blockType:bol,text:'[a]|[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co55',blockType:bol,text:'[a]^[b]',arguments:{a:{type:txt},b:{type:txt}}},
+
+
+{opcode:'co56',blockType:com0,text:'([a])',arguments:{a:{type:txt}}},
+{opcode:'co57',blockType:bol,text:'([a])',arguments:{a:{type:txt}}},
 {opcode:'co24',blockType:com0,text:'{[a]}',arguments:{a:{type:txt}}},
 {opcode:'co32',blockType:bol,text:'{[a]}',arguments:{a:{type:txt}}},
 {opcode:'co25',blockType:com0,text:['[','[a]',']'],arguments:{a:{type:txt}}},
 {opcode:'co33',blockType:bol,text:['[','[a]',']'],arguments:{a:{type:txt}}},
 {opcode:'co26',blockType:com0,text:'([a]?[b]:[c])',arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
 {opcode:'co35',blockType:bol,text:'([a]?[b]:[c])',arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
-{opcode:'co27',blockType:com0,text:'switch([a]){',arguments:{a:{type:txt}}},
-{opcode:'co28',blockType:com0,text:'case [a]:',arguments:{a:{type:txt}}},
-{opcode:'co29',blockType:com0,text:'case [a]:{[b]}',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co30',blockType:com0,text:'[a]}',arguments:{a:{type:txt}}},
 {opcode:'co31',blockType:com0,text:'{[a]',arguments:{a:{type:txt}}},
 {opcode:'co36',blockType:com0,text:'[a]([b]);',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co43',blockType:bol,text:'[a]([b])',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co44',blockType:bol,text:'[a];',arguments:{a:{type:txt}}},
+{opcode:'co45',blockType:bol,text:'...[a]',arguments:{a:{type:txt}}},
 {opcode:'co40',blockType:com0,text:'\\n'},
 {opcode:'co41',blockType:bol,text:'\\n',disableMonitor:1},
 
@@ -143,10 +176,13 @@ class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'
 };}
 herr0(){Scratch.openWindow('https://linktr.ee/Penta_quark_neutro');}
 herr1(){(ato?ato=0:ato=1);Scratch.vm.extensionManager.refreshBlocks();}
+herr2(){(sen?sen=0:sen=1);Scratch.vm.extensionManager.refreshBlocks();}
 co0(){}co1(){}co2(){}co3(){}co4(){}co5(){}co6(){}co7(){}co8(){}co9(){}
 co10(){}co11(){}co12(){}co13(){}co14(){}co15(){}co16(){}co17(){}co18(){}
 co19(){}co20(){}co21(){}co22(){}co23(){}co24(){}co25(){}co26(){}co27(){}
 co28(){}co29(){}co30(){}co31(){}co32(){}co33(){}co34(){}co35(){}co36(){}
-co37(){}co38(){}co39(){}co40(){}co41(){}co42(){}
+co37(){}co38(){}co39(){}co40(){}co41(){}co42(){}co43(){}co44(){}co45(){}
+co46(){}co47(){}co48(){}co49(){}co50(){}co51(){}co52(){}co53(){}co54(){}
+co55(){}co56(){}co57(){}
 
 }Scratch.extensions.register(new com());})(Scratch);
