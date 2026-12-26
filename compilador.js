@@ -26,7 +26,7 @@ case'com_co39':{return entrada(thisl,c.id,'a')+','+entrada(thisl,c.id,'b');}
 case'com_co41':{return '\n';}
 case'com_co42':{return entrada(thisl,c.id,'a')+'.'+entrada(thisl,c.id,'b');}
 case'com_co43':{return entrada(thisl,c.id,'a')+'('+entrada(thisl,c.id,'b')+')';}
-case'com_co44':{return entrada(thisl,c.id,'a')+';';}
+case'com_co44':{return entrada(thisl,c.id,'a')+';\n';}
 case'com_co45':{return '...'+entrada(thisl,c.id,'a');}
 case'com_co46':{return entrada(thisl,c.id,'a')+'+'+entrada(thisl,c.id,'b');}
 case'com_co47':{return entrada(thisl,c.id,'a')+'-'+entrada(thisl,c.id,'b');}
@@ -39,9 +39,11 @@ case'com_co53':{return entrada(thisl,c.id,'a')+'&'+entrada(thisl,c.id,'b');}
 case'com_co54':{return entrada(thisl,c.id,'a')+'|'+entrada(thisl,c.id,'b');}
 case'com_co55':{return entrada(thisl,c.id,'a')+'^'+entrada(thisl,c.id,'b');}
 case'com_co57':{return '('+entrada(thisl,c.id,'a')+')';}
+case'com_co58':{return entrada(thisl,c.id,'a')+'<<'+entrada(thisl,c.id,'b');}
+case'com_co59':{return entrada(thisl,c.id,'a')+'>>'+entrada(thisl,c.id,'b');}
+case'com_co60':{return entrada(thisl,c.id,'a')+'>>>'+entrada(thisl,c.id,'b');}
 
-}
-}}
+}}}
 
 const {JSGenerator,ScriptTreeGenerator}=exports;
 const _ogIRdescendStack=ScriptTreeGenerator.prototype.descendStackedBlock;
@@ -110,79 +112,84 @@ default:return _ogJSdescendStack.call(this, node);}};
 //---------------------------------fin
 
 const com0=Scratch.BlockType.COMMAND,vgbb=Scratch.BlockType.BUTTON,str0=Scratch.ArgumentType.STRING,bol=Scratch.BlockType.BOOLEAN,bol1=Scratch.ArgumentType.BOOLEAN,txt=Scratch.ArgumentType.STRING;
-let ato=1,sen=0;
+let ato=1,sen=1,oper=1,stru=1;
 if(!Scratch.extensions.unsandboxed){throw new Error('This extension must run unsandboxed');}
 class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'#ffff00',color3:'#00ffff',blocks: [
 {func:'herr0',blockType:vgbb,text:'Redes pentaquark'},
 {func:'herr1',blockType:vgbb,text:'Atomos'},
 {func:'herr2',blockType:vgbb,text:'sentencias'},
-{opcode:'co0',blockType:com0,text:'{',hideFromPalette:ato},{opcode:'co1',blockType:com0,text:'}',hideFromPalette:ato},
-{opcode:'co2',blockType:com0,text:':',hideFromPalette:ato},{opcode:'co3',blockType:com0,text:',',hideFromPalette:ato},
-{opcode:'co4',blockType:com0,text:'(',hideFromPalette:ato},{opcode:'co5',blockType:com0,text:')',hideFromPalette:ato},
-{opcode:'co6',blockType:com0,text:'[',hideFromPalette:ato},{opcode:'co7',blockType:com0,text:']',hideFromPalette:ato},
-{opcode:'co8',blockType:com0,text:';',hideFromPalette:ato},{opcode:'co19',blockType:com0,text:'?',hideFromPalette:ato},
-{opcode:'co9',blockType:com0,text:'while([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
-{opcode:'co10',blockType:com0,text:'for([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
-{opcode:'co16',blockType:com0,text:'if([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
-{opcode:'co23',blockType:com0,text:'}else{',hideFromPalette:sen},
-{opcode:'co27',blockType:com0,text:'switch([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
-{opcode:'co28',blockType:com0,text:'case [a]:',hideFromPalette:sen,arguments:{a:{type:txt}}},
-{opcode:'co29',blockType:com0,text:'case [a]:{[b]}',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co20',blockType:com0,text:'try{',hideFromPalette:sen},
-{opcode:'co21',blockType:com0,text:'}catch([a]){',hideFromPalette:sen,arguments:{a:{type:txt}}},
-{opcode:'co22',blockType:com0,text:'}finally{',hideFromPalette:sen},
-{opcode:'co11',blockType:com0,text:'var[a]=[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co12',blockType:com0,text:'let[a]=[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co13',blockType:com0,text:'const[a]=[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co17',blockType:com0,text:'const[a]=TwVar[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co18',blockType:com0,text:'const[a]=TwList[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{func:'herr3',blockType:vgbb,text:'operadores'},
+{func:'herr4',blockType:vgbb,text:'estructura'},
+{opcode:'co0',color1:'#8a7030',blockType:com0,text:'{',hideFromPalette:ato},{opcode:'co1',color1:'#8a7030',blockType:com0,text:'}',hideFromPalette:ato},
+{opcode:'co2',color1:'#8a7030',blockType:com0,text:':',hideFromPalette:ato},{opcode:'co3',color1:'#8a7030',blockType:com0,text:',',hideFromPalette:ato},
+{opcode:'co4',color1:'#8a7030',blockType:com0,text:'(',hideFromPalette:ato},{opcode:'co5',color1:'#8a7030',blockType:com0,text:')',hideFromPalette:ato},
+{opcode:'co6',color1:'#8a7030',blockType:com0,text:'[',hideFromPalette:ato},{opcode:'co7',color1:'#8a7030',blockType:com0,text:']',hideFromPalette:ato},
+{opcode:'co8',color1:'#8a7030',blockType:com0,text:';',hideFromPalette:ato},{opcode:'co19',color1:'#8a7030',blockType:com0,text:'?',hideFromPalette:ato},
+{opcode:'co9',color1:'#957b44',blockType:com0,text:'while([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co10',color1:'#957b44',blockType:com0,text:'for([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co16',color1:'#957b44',blockType:com0,text:'if([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co23',color1:'#957b44',blockType:com0,text:'}else{',hideFromPalette:sen},
+{opcode:'co27',color1:'#957b44',blockType:com0,text:'switch([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co28',color1:'#957b44',blockType:com0,text:'case [a]:',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co29',color1:'#957b44',blockType:com0,text:'case [a]:{[b]}',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co20',color1:'#957b44',blockType:com0,text:'try{',hideFromPalette:sen},
+{opcode:'co21',color1:'#957b44',blockType:com0,text:'}catch([a]){',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co22',color1:'#957b44',blockType:com0,text:'}finally{',hideFromPalette:sen},
+{opcode:'co11',color1:'#957b44',blockType:com0,text:'var[a]=[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co12',color1:'#957b44',blockType:com0,text:'let[a]=[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co13',color1:'#957b44',blockType:com0,text:'const[a]=[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co17',color1:'#957b44',blockType:com0,text:'const[a]=TwVar[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co18',color1:'#957b44',blockType:com0,text:'const[a]=TwList[b];',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co14',blockType:com0,text:'linea[a];',arguments:{a:{type:txt}}},//tecnicamente solo este y el siguente bloque son necesarios, lo demas es comodidad y orden
 {opcode:'co15',blockType:com0,text:'linea[a]',arguments:{a:{type:txt}}},
 {opcode:'co38',blockType:com0,text:'linea[a][b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co34',blockType:bol,text:'[a]',arguments:{a:{type:txt}}},
 {opcode:'co37',blockType:bol,text:'[a][b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co39',blockType:bol,text:'[a],[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co42',blockType:bol,text:'[a].[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co46',blockType:bol,text:'[a]+[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co47',blockType:bol,text:'[a]-[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co48',blockType:bol,text:'[a]*[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co49',blockType:bol,text:'[a]/[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co50',blockType:bol,text:'[a]**[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co51',blockType:bol,text:'[a]&&[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co52',blockType:bol,text:'[a]||[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co53',blockType:bol,text:'[a]&[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co54',blockType:bol,text:'[a]|[b]',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co55',blockType:bol,text:'[a]^[b]',arguments:{a:{type:txt},b:{type:txt}}},
-
-
-{opcode:'co56',blockType:com0,text:'([a])',arguments:{a:{type:txt}}},
-{opcode:'co57',blockType:bol,text:'([a])',arguments:{a:{type:txt}}},
-{opcode:'co24',blockType:com0,text:'{[a]}',arguments:{a:{type:txt}}},
-{opcode:'co32',blockType:bol,text:'{[a]}',arguments:{a:{type:txt}}},
-{opcode:'co25',blockType:com0,text:['[','[a]',']'],arguments:{a:{type:txt}}},
-{opcode:'co33',blockType:bol,text:['[','[a]',']'],arguments:{a:{type:txt}}},
-{opcode:'co26',blockType:com0,text:'([a]?[b]:[c])',arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
-{opcode:'co35',blockType:bol,text:'([a]?[b]:[c])',arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
-{opcode:'co30',blockType:com0,text:'[a]}',arguments:{a:{type:txt}}},
-{opcode:'co31',blockType:com0,text:'{[a]',arguments:{a:{type:txt}}},
-{opcode:'co36',blockType:com0,text:'[a]([b]);',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co43',blockType:bol,text:'[a]([b])',arguments:{a:{type:txt},b:{type:txt}}},
-{opcode:'co44',blockType:bol,text:'[a];',arguments:{a:{type:txt}}},
-{opcode:'co45',blockType:bol,text:'...[a]',arguments:{a:{type:txt}}},
-{opcode:'co40',blockType:com0,text:'\\n'},
-{opcode:'co41',blockType:bol,text:'\\n',disableMonitor:1},
+{opcode:'co46',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]+[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co47',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]-[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co48',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]*[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co49',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]/[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co50',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]**[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co51',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]&&[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co52',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]||[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co53',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]&[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co54',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]|[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co55',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]^[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co58',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]<<[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co59',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]>>[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co60',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]>>>[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co39',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'[a],[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co42',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'[a].[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co56',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'([a])',arguments:{a:{type:txt}}},
+{opcode:'co57',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'([a])',arguments:{a:{type:txt}}},
+{opcode:'co24',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'{[a]}',arguments:{a:{type:txt}}},
+{opcode:'co32',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'{[a]}',arguments:{a:{type:txt}}},
+{opcode:'co25',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:['[','[a]',']'],arguments:{a:{type:txt}}},
+{opcode:'co33',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:['[','[a]',']'],arguments:{a:{type:txt}}},
+{opcode:'co26',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'([a]?[b]:[c])',arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
+{opcode:'co35',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'([a]?[b]:[c])',arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
+{opcode:'co30',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'[a]}',arguments:{a:{type:txt}}},
+{opcode:'co31',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'{[a]',arguments:{a:{type:txt}}},
+{opcode:'co36',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'[a]([b]);',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co43',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'[a]([b])',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co44',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'[a];',arguments:{a:{type:txt}}},
+{opcode:'co45',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'...[a]',arguments:{a:{type:txt}}},
+{opcode:'co40',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'\\n'},
+{opcode:'co41',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'\\n',disableMonitor:1},
 
 ],menus:{}
 };}
 herr0(){Scratch.openWindow('https://linktr.ee/Penta_quark_neutro');}
 herr1(){(ato?ato=0:ato=1);Scratch.vm.extensionManager.refreshBlocks();}
 herr2(){(sen?sen=0:sen=1);Scratch.vm.extensionManager.refreshBlocks();}
+herr3(){(oper?oper=0:oper=1);Scratch.vm.extensionManager.refreshBlocks();}
+herr4(){(stru?stru=0:stru=1);Scratch.vm.extensionManager.refreshBlocks();}
 co0(){}co1(){}co2(){}co3(){}co4(){}co5(){}co6(){}co7(){}co8(){}co9(){}
 co10(){}co11(){}co12(){}co13(){}co14(){}co15(){}co16(){}co17(){}co18(){}
 co19(){}co20(){}co21(){}co22(){}co23(){}co24(){}co25(){}co26(){}co27(){}
 co28(){}co29(){}co30(){}co31(){}co32(){}co33(){}co34(){}co35(){}co36(){}
 co37(){}co38(){}co39(){}co40(){}co41(){}co42(){}co43(){}co44(){}co45(){}
 co46(){}co47(){}co48(){}co49(){}co50(){}co51(){}co52(){}co53(){}co54(){}
-co55(){}co56(){}co57(){}
+co55(){}co56(){}co57(){}co58(){}co59(){}co60(){}
 
 }Scratch.extensions.register(new com());})(Scratch);
