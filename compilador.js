@@ -6,8 +6,28 @@
 const exports=vm.exports.i_will_not_ask_for_help_when_these_break();
 if(exports){
 
-function entrada(thisl,id,inp){let a=thisl.target.blocks._blocks[id].inputs[inp].shadow;//funcion por Neutral Auream, cambiado solo a shadow, pues block no tiene sentido
-return thisl.target.blocks._blocks[a].fields.TEXT.value;}
+function entrada(thisl,id,inp){
+let a=thisl.target.blocks._blocks[id].inputs[inp].shadow;//funcion por Neutral Auream
+let b=thisl.target.blocks._blocks[id].inputs[inp].block;
+if(a==b){return thisl.target.blocks._blocks[a].fields.TEXT.value;}else{
+let c=thisl.target.blocks._blocks[b];
+switch(c.opcode){
+case'com_co32':{return '{'+entrada(thisl,c.id,'a')+'}';}
+case'com_co33':{return '['+entrada(thisl,c.id,'a')+']';}
+case'com_co34':{return entrada(thisl,c.id,'a');}
+case'com_co35':{return '('+entrada(thisl,c.id,'a')+'?'+entrada(thisl,c.id,'b')+':'+entrada(thisl,c.id,'c')+')';}
+case'com_co37':{return entrada(thisl,c.id,'a')+entrada(thisl,c.id,'b');}
+case'motion_xposition':{return 'target.x'}
+case'motion_yposition':{return 'target.y'}
+case'motion_direction':{return 'target.direction'}
+case'looks_size':{return 'target.size'}
+case'sound_volume':{return 'target.volume'}
+case'com_co39':{return entrada(thisl,c.id,'a')+','+entrada(thisl,c.id,'b');}
+case'com_co41':{return '\n';}
+case'com_co42':{return entrada(thisl,c.id,'a')+'.'+entrada(thisl,c.id,'b');}
+
+}
+}}
 
 const {JSGenerator,ScriptTreeGenerator}=exports;
 const _ogIRdescendStack=ScriptTreeGenerator.prototype.descendStackedBlock;
@@ -27,6 +47,9 @@ case"com_co22":return{kind:"com.co22",id:block.id};case"com_co23":return{kind:"c
 case"com_co24":return{kind:"com.co24",id:block.id};case"com_co25":return{kind:"com.co25",id:block.id};
 case"com_co26":return{kind:"com.co26",id:block.id};case"com_co27":return{kind:"com.co27",id:block.id};
 case"com_co28":return{kind:"com.co28",id:block.id};case"com_co29":return{kind:"com.co29",id:block.id};
+case"com_co30":return{kind:"com.co30",id:block.id};case"com_co31":return{kind:"com.co31",id:block.id};
+case"com_co36":return{kind:"com.co36",id:block.id};case"com_co38":return{kind:"com.co38",id:block.id};
+case"com_co40":return{kind:"com.co40",id:block.id};
 default:return _ogIRdescendStack.call(this, block);}};
 const _ogJSdescendStack = JSGenerator.prototype.descendStackedBlock;
 JSGenerator.prototype.descendStackedBlock=function(node){switch(node.kind){
@@ -56,21 +79,32 @@ case"com.co26":{this.source+='('+entrada(this,node.id,'a')+'?'+entrada(this,node
 case"com.co27":{this.source+='switch('+entrada(this,node.id,'a')+'){';break;}
 case"com.co28":{this.source+='case '+entrada(this,node.id,'a')+':';break;}
 case"com.co29":{this.source+='case '+entrada(this,node.id,'a')+':{'+entrada(this,node.id,'b')+'}\n';break;}
+case"com.co30":{this.source+=entrada(this,node.id,'a')+'}';break;}
+case"com.co31":{this.source+='{'+entrada(this,node.id,'a');break;}
+case"com.co36":{this.source+=entrada(this,node.id,'a')+'('+entrada(this,node.id,'b')+');\n';break;}
+case"com.co38":{this.source+=entrada(this,node.id,'a')+entrada(this,node.id,'b');break;}
+case"com.co40":{this.source+='\n';break;}
 
-default:return _ogJSdescendStack.call(this, node);}};}else{throw new Error('Componente no encontrado')}
+default:return _ogJSdescendStack.call(this, node);}};
+
+//const _ogIRdescendInput=ScriptTreeGenerator.prototype.descendInput
+//const _ogJSdescendInput=JSGenerator.prototype.descendInput;
+
+}else{throw new Error('Componente no encontrado')}
 
 //---------------------------------fin
 
-const com0=Scratch.BlockType.COMMAND,vgbb=Scratch.BlockType.BUTTON,str0=Scratch.ArgumentType.STRING,bol=Scratch.BlockType.BOOLEAN,rep=Scratch.BlockType.REPORTER,bol1=Scratch.ArgumentType.BOOLEAN,txt=Scratch.ArgumentType.STRING;
-
+const com0=Scratch.BlockType.COMMAND,vgbb=Scratch.BlockType.BUTTON,str0=Scratch.ArgumentType.STRING,bol=Scratch.BlockType.BOOLEAN,bol1=Scratch.ArgumentType.BOOLEAN,txt=Scratch.ArgumentType.STRING;
+let ato=1
 if(!Scratch.extensions.unsandboxed){throw new Error('This extension must run unsandboxed');}
 class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'#ffff00',color3:'#00ffff',blocks: [
 {func:'herr0',blockType:vgbb,text:'Redes pentaquark'},
-{opcode:'co0',blockType:com0,text:'{'},{opcode:'co1',blockType:com0,text:'}'},
-{opcode:'co2',blockType:com0,text:':'},{opcode:'co3',blockType:com0,text:','},
-{opcode:'co4',blockType:com0,text:'('},{opcode:'co5',blockType:com0,text:')'},
-{opcode:'co6',blockType:com0,text:'['},{opcode:'co7',blockType:com0,text:']'},
-{opcode:'co8',blockType:com0,text:';'},{opcode:'co19',blockType:com0,text:'?'},
+{func:'herr1',blockType:vgbb,text:'Atomos'},
+{opcode:'co0',blockType:com0,text:'{',hideFromPalette:ato},{opcode:'co1',blockType:com0,text:'}',hideFromPalette:ato},
+{opcode:'co2',blockType:com0,text:':',hideFromPalette:ato},{opcode:'co3',blockType:com0,text:',',hideFromPalette:ato},
+{opcode:'co4',blockType:com0,text:'(',hideFromPalette:ato},{opcode:'co5',blockType:com0,text:')',hideFromPalette:ato},
+{opcode:'co6',blockType:com0,text:'[',hideFromPalette:ato},{opcode:'co7',blockType:com0,text:']',hideFromPalette:ato},
+{opcode:'co8',blockType:com0,text:';',hideFromPalette:ato},{opcode:'co19',blockType:com0,text:'?',hideFromPalette:ato},
 {opcode:'co9',blockType:com0,text:'while([a])',arguments:{a:{type:txt}}},
 {opcode:'co10',blockType:com0,text:'for([a])',arguments:{a:{type:txt}}},
 {opcode:'co16',blockType:com0,text:'if([a])',arguments:{a:{type:txt}}},
@@ -81,19 +115,38 @@ class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'
 {opcode:'co18',blockType:com0,text:'const[a]=TwList[b];',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co14',blockType:com0,text:'linea[a];',arguments:{a:{type:txt}}},//tecnicamente solo este y el siguente bloque son necesarios, lo demas es comodidad y orden
 {opcode:'co15',blockType:com0,text:'linea[a]',arguments:{a:{type:txt}}},
+{opcode:'co38',blockType:com0,text:'linea[a][b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co34',blockType:bol,text:'[a]',arguments:{a:{type:txt}}},
+{opcode:'co37',blockType:bol,text:'[a][b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co39',blockType:bol,text:'[a],[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co42',blockType:bol,text:'[a].[b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co20',blockType:com0,text:'try{'},
 {opcode:'co21',blockType:com0,text:'}catch([a]){',arguments:{a:{type:txt}}},
 {opcode:'co22',blockType:com0,text:'}finally{'},
 {opcode:'co23',blockType:com0,text:'}else{'},
 {opcode:'co24',blockType:com0,text:'{[a]}',arguments:{a:{type:txt}}},
+{opcode:'co32',blockType:bol,text:'{[a]}',arguments:{a:{type:txt}}},
 {opcode:'co25',blockType:com0,text:['[','[a]',']'],arguments:{a:{type:txt}}},
+{opcode:'co33',blockType:bol,text:['[','[a]',']'],arguments:{a:{type:txt}}},
 {opcode:'co26',blockType:com0,text:'([a]?[b]:[c])',arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
+{opcode:'co35',blockType:bol,text:'([a]?[b]:[c])',arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
 {opcode:'co27',blockType:com0,text:'switch([a]){',arguments:{a:{type:txt}}},
 {opcode:'co28',blockType:com0,text:'case [a]:',arguments:{a:{type:txt}}},
 {opcode:'co29',blockType:com0,text:'case [a]:{[b]}',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co30',blockType:com0,text:'[a]}',arguments:{a:{type:txt}}},
+{opcode:'co31',blockType:com0,text:'{[a]',arguments:{a:{type:txt}}},
+{opcode:'co36',blockType:com0,text:'[a]([b]);',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co40',blockType:com0,text:'\\n'},
+{opcode:'co41',blockType:bol,text:'\\n',disableMonitor:1},
 
 ],menus:{}
 };}
 herr0(){Scratch.openWindow('https://linktr.ee/Penta_quark_neutro');}
+herr1(){(ato?ato=0:ato=1);Scratch.vm.extensionManager.refreshBlocks();}
+co0(){}co1(){}co2(){}co3(){}co4(){}co5(){}co6(){}co7(){}co8(){}co9(){}
+co10(){}co11(){}co12(){}co13(){}co14(){}co15(){}co16(){}co17(){}co18(){}
+co19(){}co20(){}co21(){}co22(){}co23(){}co24(){}co25(){}co26(){}co27(){}
+co28(){}co29(){}co30(){}co31(){}co32(){}co33(){}co34(){}co35(){}co36(){}
+co37(){}co38(){}co39(){}co40(){}co41(){}co42(){}
 
 }Scratch.extensions.register(new com());})(Scratch);
