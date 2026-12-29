@@ -42,6 +42,19 @@ case'com_co57':{return '('+entrada(thisl,c.id,'a')+')';}
 case'com_co58':{return entrada(thisl,c.id,'a')+'<<'+entrada(thisl,c.id,'b');}
 case'com_co59':{return entrada(thisl,c.id,'a')+'>>'+entrada(thisl,c.id,'b');}
 case'com_co60':{return entrada(thisl,c.id,'a')+'>>>'+entrada(thisl,c.id,'b');}
+case'com_co61':{return 'true';}
+case'com_co62':{return 'false';}
+case'com_co63':{return 'undefined';}
+case'com_co64':{return 'null';}
+case'com_co65':{return '{}';}
+case'com_co66':{return '[]';}
+case'com_co67':{return entrada(thisl,c.id,'a')+entrada(thisl,c.id,'b')+entrada(thisl,c.id,'c');}
+case'com_co68':{return '!'+entrada(thisl,c.id,'a');}
+case'com_co69':{return 'Infinity';}
+case'com_co70':{return 'NaN';}
+case'com_co71':{return entrada(thisl,c.id,'a')+'??'+entrada(thisl,c.id,'b');}
+case'com_co72':{return entrada(thisl,c.id,'a')+'?.'+entrada(thisl,c.id,'b');}
+default:{throw new Error('No se reconoce el bloque con: opcode:'+c.opcode+' id:'+c.id);}
 
 }}}
 
@@ -112,7 +125,7 @@ default:return _ogJSdescendStack.call(this, node);}};
 //---------------------------------fin
 
 const com0=Scratch.BlockType.COMMAND,vgbb=Scratch.BlockType.BUTTON,str0=Scratch.ArgumentType.STRING,bol=Scratch.BlockType.BOOLEAN,bol1=Scratch.ArgumentType.BOOLEAN,txt=Scratch.ArgumentType.STRING;
-let ato=1,sen=1,oper=1,stru=1;
+let ato=1,sen=1,oper=1,stru=1,pri=1;
 if(!Scratch.extensions.unsandboxed){throw new Error('This extension must run unsandboxed');}
 class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'#ffff00',color3:'#00ffff',blocks: [
 {func:'herr0',blockType:vgbb,text:'Redes pentaquark'},
@@ -120,6 +133,7 @@ class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'
 {func:'herr2',blockType:vgbb,text:'sentencias'},
 {func:'herr3',blockType:vgbb,text:'operadores'},
 {func:'herr4',blockType:vgbb,text:'estructura'},
+{func:'herr5',blockType:vgbb,text:'valores'},
 {opcode:'co0',color1:'#8a7030',blockType:com0,text:'{',hideFromPalette:ato},{opcode:'co1',color1:'#8a7030',blockType:com0,text:'}',hideFromPalette:ato},
 {opcode:'co2',color1:'#8a7030',blockType:com0,text:':',hideFromPalette:ato},{opcode:'co3',color1:'#8a7030',blockType:com0,text:',',hideFromPalette:ato},
 {opcode:'co4',color1:'#8a7030',blockType:com0,text:'(',hideFromPalette:ato},{opcode:'co5',color1:'#8a7030',blockType:com0,text:')',hideFromPalette:ato},
@@ -145,6 +159,7 @@ class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'
 {opcode:'co38',blockType:com0,text:'linea[a][b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co34',blockType:bol,text:'[a]',arguments:{a:{type:txt}}},
 {opcode:'co37',blockType:bol,text:'[a][b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co67',blockType:bol,text:'[a][b][c]',arguments:{a:{type:txt},b:{type:txt},c:{type:txt}}},
 {opcode:'co46',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]+[b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co47',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]-[b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co48',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]*[b]',arguments:{a:{type:txt},b:{type:txt}}},
@@ -158,8 +173,10 @@ class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'
 {opcode:'co58',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]<<[b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co59',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]>>[b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co60',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]>>>[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co71',hideFromPalette:oper,color1:'#5040aa',blockType:bol,text:'[a]??[b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co39',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'[a],[b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co42',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'[a].[b]',arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co72',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'[a]?.[b]',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co56',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'([a])',arguments:{a:{type:txt}}},
 {opcode:'co57',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'([a])',arguments:{a:{type:txt}}},
 {opcode:'co24',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'{[a]}',arguments:{a:{type:txt}}},
@@ -174,8 +191,17 @@ class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'
 {opcode:'co43',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'[a]([b])',arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co44',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'[a];',arguments:{a:{type:txt}}},
 {opcode:'co45',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'...[a]',arguments:{a:{type:txt}}},
+{opcode:'co68',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'![a]',arguments:{a:{type:txt}}},
 {opcode:'co40',hideFromPalette:stru,color1:'#923a00',blockType:com0,text:'\\n'},
 {opcode:'co41',hideFromPalette:stru,color1:'#923a00',blockType:bol,text:'\\n',disableMonitor:1},
+{opcode:'co61',hideFromPalette:pri,disableMonitor:1,color1:'#517b00',blockType:bol,text:'true',arguments:{a:{type:txt}}},
+{opcode:'co62',hideFromPalette:pri,disableMonitor:1,color1:'#517b00',blockType:bol,text:'false',arguments:{a:{type:txt}}},
+{opcode:'co63',hideFromPalette:pri,disableMonitor:1,color1:'#517b00',blockType:bol,text:'undefined',arguments:{a:{type:txt}}},
+{opcode:'co64',hideFromPalette:pri,disableMonitor:1,color1:'#517b00',blockType:bol,text:'null',arguments:{a:{type:txt}}},
+{opcode:'co69',hideFromPalette:pri,disableMonitor:1,color1:'#517b00',blockType:bol,text:'Infinity',arguments:{a:{type:txt}}},
+{opcode:'co70',hideFromPalette:pri,disableMonitor:1,color1:'#517b00',blockType:bol,text:'NaN',arguments:{a:{type:txt}}},
+{opcode:'co65',hideFromPalette:pri,disableMonitor:1,color1:'#517b00',blockType:bol,text:'{}',arguments:{a:{type:txt}}},
+{opcode:'co66',hideFromPalette:pri,disableMonitor:1,color1:'#517b00',blockType:bol,text:'[]',arguments:{a:{type:txt}}},
 
 ],menus:{}
 };}
@@ -184,12 +210,14 @@ herr1(){(ato?ato=0:ato=1);Scratch.vm.extensionManager.refreshBlocks();}
 herr2(){(sen?sen=0:sen=1);Scratch.vm.extensionManager.refreshBlocks();}
 herr3(){(oper?oper=0:oper=1);Scratch.vm.extensionManager.refreshBlocks();}
 herr4(){(stru?stru=0:stru=1);Scratch.vm.extensionManager.refreshBlocks();}
+herr5(){(pri?pri=0:pri=1);Scratch.vm.extensionManager.refreshBlocks();}
 co0(){}co1(){}co2(){}co3(){}co4(){}co5(){}co6(){}co7(){}co8(){}co9(){}
 co10(){}co11(){}co12(){}co13(){}co14(){}co15(){}co16(){}co17(){}co18(){}
 co19(){}co20(){}co21(){}co22(){}co23(){}co24(){}co25(){}co26(){}co27(){}
 co28(){}co29(){}co30(){}co31(){}co32(){}co33(){}co34(){}co35(){}co36(){}
 co37(){}co38(){}co39(){}co40(){}co41(){}co42(){}co43(){}co44(){}co45(){}
 co46(){}co47(){}co48(){}co49(){}co50(){}co51(){}co52(){}co53(){}co54(){}
-co55(){}co56(){}co57(){}co58(){}co59(){}co60(){}
+co55(){}co56(){}co57(){}co58(){}co59(){}co60(){}co61(){}co62(){}co63(){}
+co64(){}co65(){}co66(){}co67(){}co68(){}co69(){}co70(){}co71(){}co72(){}
 
 }Scratch.extensions.register(new com());})(Scratch);
