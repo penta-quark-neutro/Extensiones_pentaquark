@@ -82,7 +82,7 @@ case"com_co40":return{kind:"com.co40",id:block.id};case"com_co56":return{kind:"c
 default:return _ogIRdescendStack.call(this, block);}};
 const _ogJSdescendStack = JSGenerator.prototype.descendStackedBlock;
 JSGenerator.prototype.descendStackedBlock=function(node){switch(node.kind){
-case"com.co0":{this.source+="{";break;}case"com.co1":{this.source+="}";break;}
+case"com.co0":{this.source+="{";break;}case"com.co1":{this.source+="}\n";break;}
 case"com.co2":{this.source+=":";break;}case"com.co3":{this.source+=",";break;}
 case"com.co4":{this.source+="(";break;}case"com.co5":{this.source+=")";break;}
 case"com.co6":{this.source+="[";break;}case"com.co7":{this.source+="]";break;}
@@ -108,12 +108,14 @@ case"com.co26":{this.source+='('+entrada(this,node.id,'a')+'?'+entrada(this,node
 case"com.co27":{this.source+='switch('+entrada(this,node.id,'a')+')';break;}
 case"com.co28":{this.source+='case '+entrada(this,node.id,'a')+':';break;}
 case"com.co29":{this.source+='case '+entrada(this,node.id,'a')+':{'+entrada(this,node.id,'b')+'}\n';break;}
-case"com.co30":{this.source+=entrada(this,node.id,'a')+'}';break;}
+case"com.co30":{this.source+=entrada(this,node.id,'a')+'}\n';break;}
 case"com.co31":{this.source+='{'+entrada(this,node.id,'a');break;}
 case"com.co36":{this.source+=entrada(this,node.id,'a')+'('+entrada(this,node.id,'b')+');\n';break;}
 case"com.co38":{this.source+=entrada(this,node.id,'a')+entrada(this,node.id,'b');break;}
 case"com.co40":{this.source+='\n';break;}
 case"com.co56":{this.source+='('+entrada(this,node.id,'a')+')';break;}
+case"com.co73":{this.source+='default '+entrada(this,node.id,'a')+':';break;}
+case"com.co74":{this.source+='default '+entrada(this,node.id,'a')+':{'+entrada(this,node.id,'b')+'}\n';break;}
 
 default:return _ogJSdescendStack.call(this, node);}};
 
@@ -146,6 +148,8 @@ class com{getInfo(){return {id:'com',name:'Compilador',color1:'#644400',color2:'
 {opcode:'co27',color1:'#957b44',blockType:com0,text:'switch([a])',hideFromPalette:sen,arguments:{a:{type:txt}}},
 {opcode:'co28',color1:'#957b44',blockType:com0,text:'case [a]:',hideFromPalette:sen,arguments:{a:{type:txt}}},
 {opcode:'co29',color1:'#957b44',blockType:com0,text:'case [a]:{[b]}',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
+{opcode:'co73',color1:'#957b44',blockType:com0,text:'default [a]:',hideFromPalette:sen,arguments:{a:{type:txt}}},
+{opcode:'co74',color1:'#957b44',blockType:com0,text:'default [a]:{[b]}',hideFromPalette:sen,arguments:{a:{type:txt},b:{type:txt}}},
 {opcode:'co20',color1:'#957b44',blockType:com0,text:'try{',hideFromPalette:sen},
 {opcode:'co21',color1:'#957b44',blockType:com0,text:'}catch([a]){',hideFromPalette:sen,arguments:{a:{type:txt}}},
 {opcode:'co22',color1:'#957b44',blockType:com0,text:'}finally{',hideFromPalette:sen},
@@ -219,5 +223,6 @@ co37(){}co38(){}co39(){}co40(){}co41(){}co42(){}co43(){}co44(){}co45(){}
 co46(){}co47(){}co48(){}co49(){}co50(){}co51(){}co52(){}co53(){}co54(){}
 co55(){}co56(){}co57(){}co58(){}co59(){}co60(){}co61(){}co62(){}co63(){}
 co64(){}co65(){}co66(){}co67(){}co68(){}co69(){}co70(){}co71(){}co72(){}
+co73(){}co74(){}
 
 }Scratch.extensions.register(new com());})(Scratch);
